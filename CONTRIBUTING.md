@@ -26,6 +26,7 @@ Each chapter is one Markdown file in `src/content/chapters/`. You don't need to 
 | Principles | Uncertainty & reliability | [`principles/uncertainty-reliability.md`](src/content/chapters/principles/uncertainty-reliability.md) |
 | Principles | Energy efficiency (Green AI) | [`principles/energy-efficiency.md`](src/content/chapters/principles/energy-efficiency.md) |
 | Principles | Human oversight & agency | [`principles/human-oversight-agency.md`](src/content/chapters/principles/human-oversight-agency.md) |
+| Principles | Accountability | [`principles/accountability.md`](src/content/chapters/principles/accountability.md) |
 | Principles | Social impact | [`principles/social-impact.md`](src/content/chapters/principles/social-impact.md) |
 | Applications | Agriculture & food security | [`applications/agriculture.md`](src/content/chapters/applications/agriculture.md) |
 | Applications | Forests | [`applications/forests.md`](src/content/chapters/applications/forests.md) |

@@ -8,7 +8,7 @@ The site is organized as **Home + Lifecycle + Principles + Applications + Simula
 
 - **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts), and who we are (the people behind the book, plus a line on contributing).
 - **Lifecycle** has a landing page and one chapter per lifecycle stage (seven stages, numbered).
-- **Principles** has a landing page and one chapter per principle: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Energy efficiency (Green AI), Human oversight & agency, Social impact. It replaces the former Lifecycle Questions page.
+- **Principles** has a landing page and one chapter per principle: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Energy efficiency (Green AI), Human oversight & agency, Accountability, Social impact. It replaces the former Lifecycle Questions page.
 - **Applications** has a landing page and one chapter per application domain.
 
 Each part is navigated with a left-side chapter list (Overview + chapters) instead of a row of sub-tabs; see **Navigation pattern**.
@@ -50,7 +50,7 @@ src/
     chapters.js           Loads every chapter file with import.meta.glob; loadChapter(part, id)
     markdown.js           Markdown to HTML (marked): ### -> h4, figure base path, external links
   content/
-    chapters/<part>/<id>.md  One Markdown file per chapter (21): front matter + "##" sections
+    chapters/<part>/<id>.md  One Markdown file per chapter (22): front matter + "##" sections
     parts.js              PART_INTROS: intro text and references for each part's landing page
     team.js               WHO_WE_ARE: title, intro, contribute line, people (Home "Who we are")
   components/             ChapterSection/ChapterHeader, ChapterNav (sidebar + mobile Chapters
@@ -76,7 +76,7 @@ CONTRIBUTING.md           Contributor guide: chapter table, what goes in each se
 `parseHash` returns `{ page, chapter }`. A part without a chapter id, or with an unknown one, opens the part's landing page (`chapter: null`); unknown pages fall back to Home.
 
 - Lifecycle: `plan-design`, `collect-process-data`, `build-use-model`, `verify-validate`, `deploy-use`, `operate-monitor`, `people-planet` (ids follow the NIST AI RMF stage names; the visible labels are EO-specific, see Content schema)
-- Principles: `transparency`, `fairness`, `privacy`, `robustness-security`, `uncertainty-reliability`, `energy-efficiency`, `human-oversight-agency`, `social-impact` (revised 2026-11-06, see Completed Tasks 15)
+- Principles: `transparency`, `fairness`, `privacy`, `robustness-security`, `uncertainty-reliability`, `energy-efficiency`, `human-oversight-agency`, `accountability`, `social-impact` (revised 2026-11-06, see Completed Tasks 15; `accountability` added back 2026-11-26, Completed Tasks 18)
 - Applications: `agriculture`, `forests`, `hazards`, `urban-health`, `climate`, `security-infrastructure`
 
 **Old links.** `parseHash` first applies `PAGE_ALIASES` (page level: `questions` → `principles`), then `CHAPTER_ALIASES` for the resolved page (both in `config/navigation.js`):
@@ -88,7 +88,6 @@ CONTRIBUTING.md           Contributor guide: chapter table, what goes in each se
   | `explainability-transparency` | `transparency` |
   | `reproducibility-documentation` | `transparency` |
   | `uncertainty-robustness` (also an old question id) | `uncertainty-reliability` |
-  | `accountability` | `human-oversight-agency` |
   | `sustainability` | `energy-efficiency` |
   | `stakeholder-engagement` | `social-impact` |
   | `green-ai` (question) | `energy-efficiency` |
@@ -124,7 +123,7 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 
 ### Chapter files
 
-- **Location:** `src/content/chapters/<part>/<chapter-id>.md`, one per chapter in `CHAPTERS` (21). Figures go in `public/figures/<part>/<chapter-id>/` and are written `![Alt](figures/<part>/<chapter-id>/name.png)`; `lib/markdown.js` prefixes `import.meta.env.BASE_URL`, so they load under `npm run dev` and on `/living-book-rai-eo/`.
+- **Location:** `src/content/chapters/<part>/<chapter-id>.md`, one per chapter in `CHAPTERS` (22). Figures go in `public/figures/<part>/<chapter-id>/` and are written `![Alt](figures/<part>/<chapter-id>/name.png)`; `lib/markdown.js` prefixes `import.meta.env.BASE_URL`, so they load under `npm run dev` and on `/living-book-rai-eo/`.
 - **Front matter** (fixed shape, parsed by `parseChapterFile` in `lib/chapterFile.js`):
 
   ```md
@@ -267,6 +266,10 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
    - `CONTRIBUTING.md` (chapter table, what goes in each section, Markdown cheat sheet, figures, references, credits, browser and local workflows, review), `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/chapter.md`. The README now leads with contributing; Home's contribute line links to `CONTRIBUTING.md`.
    - Verified with temporary test content in Principles › Fairness (paragraphs, `###`, lists, chapter links, a table, a figure under the base path, references, a contributor, `status: ready`) at 390px and 1280px via `npm run build && npm run preview`, then reverted.
 
+18. **Accountability added as a principle** (2026-11-26)
+   - Ninth principle, between Human oversight & agency and Social impact: id `accountability`, tagline "Who answers for each decision and output is clear, records allow it to be audited, and those affected can seek redress."
+   - The `accountability` → `human-oversight-agency` alias from item 15 was removed, so `#/principles/accountability` and `#/questions/accountability` now open the new chapter. New file `src/content/chapters/principles/accountability.md` (placeholder outline).
+
 ---
 
 ## In Progress
@@ -331,7 +334,7 @@ No hard engineering blockers.
 ## Technical Debt and Known Issues
 
 1. **Every chapter is a placeholder**
-   - All 21 chapter files contain only their section outline, so every chapter page shows placeholders and a draft banner. Home's first two sections are placeholders too.
+   - All 22 chapter files contain only their section outline, so every chapter page shows placeholders and a draft banner. Home's first two sections are placeholders too.
 
 2. **No references yet**
 

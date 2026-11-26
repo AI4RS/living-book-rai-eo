@@ -137,6 +137,11 @@ export const PRINCIPLE_CHAPTERS = [
     tagline: "People can understand, supervise, override or stop the system, and responsibility stays with people.",
   },
   {
+    id: "accountability",
+    label: "Accountability",
+    tagline: "Who answers for each decision and output is clear, records allow it to be audited, and those affected can seek redress.",
+  },
+  {
     id: "social-impact",
     label: "Social impact",
     tagline: "Effects on people, institutions and society, and the engagement needed to keep them beneficial.",
@@ -207,7 +212,6 @@ export const CHAPTER_ALIASES = {
     "explainability-transparency": "transparency",
     "reproducibility-documentation": "transparency",
     "uncertainty-robustness": "uncertainty-reliability",
-    accountability: "human-oversight-agency",
     sustainability: "energy-efficiency",
     "stakeholder-engagement": "social-impact",
     "green-ai": "energy-efficiency",
