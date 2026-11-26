@@ -23,7 +23,7 @@ Alternatively, use the project's Conda environment, which provides Node.js 20: `
 
 - **Home** (`#/home`): introduction, entry points, and who we are
 - **Lifecycle** (`#/lifecycle`, `#/lifecycle/<id>`): landing page, then one chapter per lifecycle stage
-- **Principles** (`#/principles`, `#/principles/<id>`): landing page, then one chapter per principle (old `#/questions/<id>` links redirect)
+- **Principles** (`#/principles`, `#/principles/<id>`): landing page, then one chapter per principle
 - **Applications** (`#/applications`, `#/applications/<id>`): landing page, then one chapter per application domain
 - **Simulator** (`#/simulator`): placeholder; an interactive simulator is coming soon
 

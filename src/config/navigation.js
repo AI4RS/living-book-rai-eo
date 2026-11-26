@@ -195,30 +195,6 @@ export const CHAPTER_SECTIONS = {
   ],
 };
 
-// Retired page ids that should still open their successor: { oldPage: newPage }.
-export const PAGE_ALIASES = {
-  questions: "principles",
-};
-
-// Retired chapter ids that should still open their successor, so old links
-// keep working: { page: { oldId: newId } }. Keyed by the page after
-// PAGE_ALIASES. Unknown ids open the part's landing page.
-export const CHAPTER_ALIASES = {
-  applications: { "forests-climate": "forests" },
-  // Retired principle ids, and question ids from the former Lifecycle
-  // Questions page (#/questions/<id> resolves through PAGE_ALIASES first).
-  // fairness and privacy kept their ids.
-  principles: {
-    "explainability-transparency": "transparency",
-    "reproducibility-documentation": "transparency",
-    "uncertainty-robustness": "uncertainty-reliability",
-    sustainability: "energy-efficiency",
-    "stakeholder-engagement": "social-impact",
-    "green-ai": "energy-efficiency",
-    "transparency-accountability": "transparency",
-  },
-};
-
 // A part's chapter list in reading order: its landing page ("Overview",
 // id null) first, then its chapters. Drives the chapter sidebar and
 // Previous / Next.

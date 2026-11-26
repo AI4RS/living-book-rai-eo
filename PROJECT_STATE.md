@@ -42,7 +42,7 @@ src/
   index.css               Design tokens (CSS variables) and component classes
   config/navigation.js    Page names (working titles) and taglines, chapter ids, labels and
                           taglines (CHAPTERS), NUMBERED_PARTS, each part's chapter section
-                          outline, page and chapter aliases, readingOrder, hrefFor
+                          outline, readingOrder, hrefFor
   lib/
     router.js             useHashRoute() + parseHash()
     chapterFile.js        Front matter parser, section splitter, outline check (shared with
@@ -79,23 +79,7 @@ CONTRIBUTING.md           Contributor guide: chapter table, what goes in each se
 - Principles: `transparency`, `fairness`, `privacy`, `robustness-security`, `uncertainty-reliability`, `energy-efficiency`, `human-oversight-agency`, `accountability`, `social-impact` (revised 2026-11-06, see Completed Tasks 15; `accountability` added back 2026-11-26, Completed Tasks 18)
 - Applications: `agriculture`, `forests`, `hazards`, `urban-health`, `climate`, `security-infrastructure`
 
-**Old links.** `parseHash` first applies `PAGE_ALIASES` (page level: `questions` → `principles`), then `CHAPTER_ALIASES` for the resolved page (both in `config/navigation.js`):
-
-- Retired principle ids (`#/principles/<old>`) and old question ids (`#/questions/<old>`) map through `CHAPTER_ALIASES.principles`:
-
-  | Old id | Opens |
-  |---|---|
-  | `explainability-transparency` | `transparency` |
-  | `reproducibility-documentation` | `transparency` |
-  | `uncertainty-robustness` (also an old question id) | `uncertainty-reliability` |
-  | `sustainability` | `energy-efficiency` |
-  | `stakeholder-engagement` | `social-impact` |
-  | `green-ai` (question) | `energy-efficiency` |
-  | `transparency-accountability` (question) | `transparency` |
-  | `fairness`, `privacy` (principle and question) | same id, unchanged |
-
-- any other old question id (`training-data`, `evaluation`, `genai`) → the Principles landing page
-- `#/applications/forests-climate` → `#/applications/forests`
+**Old links.** There are none. Earlier versions redirected retired ids (the former `#/questions/<id>` page, renamed principles, `#/applications/forests-climate`) through `PAGE_ALIASES` and `CHAPTER_ALIASES`; both were removed on 2026-11-26 since no outside links depended on them (Completed Tasks 19). A retired chapter id now opens its part's landing page, and a retired page id opens Home.
 
 ### Content schema
 
@@ -220,7 +204,7 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
    - Pages, sub-tabs, taglines and each part's section outline in `config/navigation.js`; one template (`pages/ChapterPage.jsx`) renders every chapter with a draft banner and a placeholder per section.
    - Home rewritten as three placeholder sections with entry cards; hero has three buttons; header description updated.
    - Removed the old content and the code that only served it: `content/cases.js`, `questions.js`, `applications.js`, `mapScenes.js`, the question and application chapter and draft pages, `CaseCard`, `CaseEvidence`, `CrossLink`, `RelatedQuestions`, `DummyMapPanel`, `BulletList`, `SHOW_PLACEHOLDER_MAPS` and the map animation CSS. All of it, including the evidence-backed tree-mapping case (Rizaldy et al., 2026, doi:10.1016/j.rse.2026.115564), is in git history; last present at `abe84e6`.
-   - Old `#/questions/<id>` and `#/applications/forests-climate` links redirect (see Routes).
+   - Old `#/questions/<id>` and `#/applications/forests-climate` links redirected at the time (redirects removed in item 19).
 
 10. **Repo moved to the ai4rs organization** (2026-10-26)
    - The repository moved from the personal `aldinorizaldy` account to the `ai4rs` organization; the repo name is unchanged.
@@ -250,7 +234,7 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 
 15. **Revised principle list** (2026-11-06)
    - Eight principles, in order: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Energy efficiency (Green AI), Human oversight & agency, Social impact, each with a one-line tagline in `PRINCIPLE_CHAPTERS`. No source note.
-   - Removed `explainability-transparency`, `uncertainty-robustness`, `accountability`, `sustainability`, `reproducibility-documentation`, `stakeholder-engagement`; old ids and question ids redirect (see Routes).
+   - Removed `explainability-transparency`, `uncertainty-robustness`, `accountability`, `sustainability`, `reproducibility-documentation`, `stakeholder-engagement`; old ids and question ids redirected at the time (redirects removed in item 19).
    - Chapter template and placeholders unchanged; nothing else referenced principles by id.
 
 16. **Dummy simulator replaced by a placeholder** (2026-11-06)
@@ -268,8 +252,11 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 
 18. **Accountability added as a principle** (2026-11-26)
    - Ninth principle, between Human oversight & agency and Social impact: id `accountability`, tagline "Who answers for each decision and output is clear, records allow it to be audited, and those affected can seek redress."
-   - The `accountability` → `human-oversight-agency` alias from item 15 was removed, so `#/principles/accountability` and `#/questions/accountability` now open the new chapter. New file `src/content/chapters/principles/accountability.md` (placeholder outline).
+   - The `accountability` → `human-oversight-agency` alias from item 15 was removed, so `#/principles/accountability` opens the new chapter. New file `src/content/chapters/principles/accountability.md` (placeholder outline).
 
+
+19. **Redirects for old links removed** (2026-11-26)
+   - `PAGE_ALIASES` and `CHAPTER_ALIASES` deleted from `config/navigation.js`, and `parseHash` simplified to match. No one had bookmarked or linked the retired addresses.
 ---
 
 ## In Progress
@@ -313,7 +300,7 @@ No hard engineering blockers.
    - `#/page/sub` routes are linkable and work on GitHub Pages without 404 fallbacks or new dependencies. This replaces the earlier decision to use a single-page, tab-driven UI without routes: the site is still a single-page app, but every page now has a shareable URL.
 
 4. **Page names are working titles kept in one config file**
-   - `src/config/navigation.js` holds main page names and taglines, chapter ids and labels, chapter section outlines, and route aliases. Renaming happens there.
+   - `src/config/navigation.js` holds main page names and taglines, chapter ids and labels, and chapter section outlines. Renaming happens there.
 
 5. **Centralized design tokens**
    - Colors live as CSS variables in `src/index.css` and are consumed through Tailwind token names. Components use tokens and shared classes, not hard-coded hex values. Changing the accent takes one edit.
@@ -339,7 +326,7 @@ No hard engineering blockers.
 2. **No references yet**
 
 3. **No automated tests**
-   - Changes are validated by `npm run build` (which runs the chapter check first), a server-side render of every route (including the old aliases), and manual visual checks.
+   - Changes are validated by `npm run build` (which runs the chapter check first), a server-side render of every route, and manual visual checks.
 
 4. **GitHub Pages live/stale mismatch** (see In Progress)
 
