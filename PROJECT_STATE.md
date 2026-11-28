@@ -8,7 +8,7 @@ The site is organized as **Home + Lifecycle + Principles + Applications + Simula
 
 - **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts), and who we are (the people behind the book, plus a line on contributing).
 - **Lifecycle** has a landing page and one chapter per lifecycle stage (seven stages, numbered).
-- **Principles** has a landing page and one chapter per principle: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Energy efficiency (Green AI), Human oversight & agency, Accountability, Social impact. It replaces the former Lifecycle Questions page.
+- **Principles** has a landing page and one chapter per principle: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Sustainability (Green AI), Human oversight & agency, Accountability, Social impact. It replaces the former Lifecycle Questions page.
 - **Applications** has a landing page and one chapter per application domain.
 
 Each part is navigated with a left-side chapter list (Overview + chapters) instead of a row of sub-tabs; see **Navigation pattern**.
@@ -76,7 +76,7 @@ CONTRIBUTING.md           Contributor guide: chapter table, what goes in each se
 `parseHash` returns `{ page, chapter }`. A part without a chapter id, or with an unknown one, opens the part's landing page (`chapter: null`); unknown pages fall back to Home.
 
 - Lifecycle: `plan-design`, `collect-process-data`, `build-use-model`, `verify-validate`, `deploy-use`, `operate-monitor`, `people-planet` (ids follow the NIST AI RMF stage names; the visible labels are EO-specific, see Content schema)
-- Principles: `transparency`, `fairness`, `privacy`, `robustness-security`, `uncertainty-reliability`, `energy-efficiency`, `human-oversight-agency`, `accountability`, `social-impact` (revised 2026-11-06, see Completed Tasks 15; `accountability` added back 2026-11-26, Completed Tasks 18)
+- Principles: `transparency`, `fairness`, `privacy`, `robustness-security`, `uncertainty-reliability`, `sustainability`, `human-oversight-agency`, `accountability`, `social-impact` (revised 2026-11-06, see Completed Tasks 15; `accountability` added back 2026-11-26, Completed Tasks 18; `energy-efficiency` renamed back to `sustainability` 2026-11-28, Completed Tasks 21)
 - Applications: `agriculture`, `forests`, `hazards`, `urban-health`, `climate`, `security-infrastructure`
 
 **Old links.** There are none. Earlier versions redirected retired ids (the former `#/questions/<id>` page, renamed principles, `#/applications/forests-climate`) through `PAGE_ALIASES` and `CHAPTER_ALIASES`; both were removed on 2026-11-26 since no outside links depended on them (Completed Tasks 19). A retired chapter id now opens its part's landing page, and a retired page id opens Home.
@@ -262,6 +262,9 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
    - Test edits from the GitHub web editor (commits `fce5af4`, `5bd71e5`) wrote `contributors: Name (Affiliation)` on one line, which the strict parser rejected, failing the deploy until `863ca77` fixed the format. The deploy check worked as intended (the live site stayed on the last good build).
    - `parseChapterFile` now accepts any indentation, skips empty slots, reads the one-line form, and lower-cases `status` (see Content schema → Chapter files). A contributor with no name is skipped instead of being an error.
    - All chapter files except Forests (already credited) replaced `contributors: []` with an empty `- name:` / `role:` slot. `CONTRIBUTING.md` "Credit yourself" updated.
+
+21. **"Energy efficiency (Green AI)" renamed back to "Sustainability (Green AI)"** (2026-11-28)
+   - Label, id (`energy-efficiency` → `sustainability`, so `#/principles/sustainability`) and chapter file (`principles/sustainability.md`) changed. Tagline unchanged. No redirect from the old id (see item 19).
 ---
 
 ## In Progress
@@ -280,7 +283,7 @@ No hard engineering blockers.
 
 ## Upcoming Tasks (Next)
 
-1. **Write the chapters** in their Markdown files (`src/content/chapters/`), following `CONTRIBUTING.md`: Principles first, then Lifecycle and Applications; Home's first two sections separately (still in `pages/Home.jsx`). The removed Forests / Green AI material and the tree-mapping case (at `abe84e6`) are a natural starting point for Energy efficiency and Forests.
+1. **Write the chapters** in their Markdown files (`src/content/chapters/`), following `CONTRIBUTING.md`: Principles first, then Lifecycle and Applications; Home's first two sections separately (still in `pages/Home.jsx`). The removed Forests / Green AI material and the tree-mapping case (at `abe84e6`) are a natural starting point for Sustainability and Forests.
 
 2. **References**: each principle and application chapter has a References section to fill.
 

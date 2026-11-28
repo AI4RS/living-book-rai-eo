@@ -127,8 +127,8 @@ export const PRINCIPLE_CHAPTERS = [
     tagline: "Every output carries a trustworthy indication of how far it can be relied on.",
   },
   {
-    id: "energy-efficiency",
-    label: "Energy efficiency (Green AI)",
+    id: "sustainability",
+    label: "Sustainability (Green AI)",
     tagline: "The energy and emissions of training and running models are measured, reduced and reported.",
   },
   {

@@ -24,7 +24,7 @@ Each chapter is one Markdown file in `src/content/chapters/`. You don't need to 
 | Principles | Privacy | [`principles/privacy.md`](src/content/chapters/principles/privacy.md) |
 | Principles | Robustness & security | [`principles/robustness-security.md`](src/content/chapters/principles/robustness-security.md) |
 | Principles | Uncertainty & reliability | [`principles/uncertainty-reliability.md`](src/content/chapters/principles/uncertainty-reliability.md) |
-| Principles | Energy efficiency (Green AI) | [`principles/energy-efficiency.md`](src/content/chapters/principles/energy-efficiency.md) |
+| Principles | Sustainability (Green AI) | [`principles/sustainability.md`](src/content/chapters/principles/sustainability.md) |
 | Principles | Human oversight & agency | [`principles/human-oversight-agency.md`](src/content/chapters/principles/human-oversight-agency.md) |
 | Principles | Accountability | [`principles/accountability.md`](src/content/chapters/principles/accountability.md) |
 | Principles | Social impact | [`principles/social-impact.md`](src/content/chapters/principles/social-impact.md) |
