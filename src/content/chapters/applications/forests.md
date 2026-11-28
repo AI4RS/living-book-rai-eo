@@ -5,7 +5,7 @@ contributors: Aldino Rizaldy (HZDR, Germany)
 
 ## Opening
 
-To be written.
+Earth Observation plays an important role in forestry, ranging from tree segmentation to species classification. 
 
 ## Why it matters in this domain
 
