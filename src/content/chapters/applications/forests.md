@@ -1,6 +1,8 @@
 ---
 status: draft
-contributors: Aldino Rizaldy (HZDR, Germany)
+contributors:
+  - name: Aldino Rizaldy
+    role: Researcher (HZDR, Germany)
 ---
 
 ## Opening
