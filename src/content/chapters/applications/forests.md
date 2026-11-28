@@ -7,7 +7,7 @@ contributors:
 
 ## Opening
 
-Earth Observation plays an important role in forestry, ranging from tree segmentation to species classification. 
+Earth Observation plays an important role in forestry, the applications ranging from tree segmentation to species classification; while the sensors ranging from spaceborne optical cameras to terrestrial laser scanners. 
 
 ## Why it matters in this domain
 
