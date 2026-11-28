@@ -108,18 +108,18 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 ### Chapter files
 
 - **Location:** `src/content/chapters/<part>/<chapter-id>.md`, one per chapter in `CHAPTERS` (22). Figures go in `public/figures/<part>/<chapter-id>/` and are written `![Alt](figures/<part>/<chapter-id>/name.png)`; `lib/markdown.js` prefixes `import.meta.env.BASE_URL`, so they load under `npm run dev` and on `/living-book-rai-eo/`.
-- **Front matter** (fixed shape, parsed by `parseChapterFile` in `lib/chapterFile.js`):
+- **Front matter** (parsed by `parseChapterFile` in `lib/chapterFile.js`). Every file ships with an empty contributor slot to fill in:
 
   ```md
   ---
   status: draft            # draft | ready; "ready" hides the draft banner
-  contributors:            # or: contributors: []
-    - name: Jane Doe
-      role: Researcher, Example University
+  contributors:
+    - name:
+      role:
   ---
   ```
 
-  Only `status` and `contributors` (each with `name`, optional `role`) are read. Other fields are ignored with a warning. Quotes and trailing `# comments` are allowed.
+  Only `status` and `contributors` (each with `name`, optional `role`) are read; other fields are ignored with a warning. The parser is forgiving, since people edit it in the browser: any indentation (or none, or tabs); empty slots are skipped; a new `name:` without `-` starts the next person; `contributors: Name (Role)` on one line is one person; `contributors: []` is none; `status` is case-insensitive; quotes and trailing `# comments` are allowed. It only errors on a missing or unclosed `---` block, a status other than draft or ready, or a non-`field: value` line outside the contributor list.
 - **Body:** one `## ` heading per entry of the part's `CHAPTER_SECTIONS`, in order. Title, tagline and NIST note stay in `navigation.js`, not in the file.
 - **How `ChapterPage` renders it:** `loadChapter(part, id)` (`lib/chapters.js`, `import.meta.glob(..., { query: "?raw", eager: true })`) parses the file and splits it at `## ` (outside code blocks). Each section is a `ChapterSection` with the heading as its section label. A body that is empty or exactly `To be written.` shows the muted placeholder; anything else is rendered by `marked` into a `.chapter-prose` div (styles in `index.css`, tokens only; `###` becomes h4; tables scroll in their own box; raw HTML is escaped; external links open in a new tab). Sections render in file order, including headings not in the outline. A missing file renders the full outline as placeholders. The draft banner shows unless `status: ready` (its "Only the section outline is in place." note only while every section is a placeholder). Contributors show under the title ("Contributor(s): name, role; …"). The page ends with "Edit this chapter on GitHub" (`EXTERNAL_LINKS.github` + `/edit/main/` + the file path), then Previous / Next.
 - **Check:** `scripts/check-chapters.mjs` (`npm run check:chapters`, also `prebuild`). **Errors** (exit 1, so build and the PR check fail): a `.md` file that matches no chapter, or broken front matter (missing or unclosed block, bad `status`, malformed contributor lines, a contributor without a name). **Warnings**: a chapter with no file, headings not in the outline, missing, duplicated or out-of-order outline headings, and text before the first `##`. Every message names the file and says how to fix it.
@@ -257,6 +257,11 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 
 19. **Redirects for old links removed** (2026-11-26)
    - `PAGE_ALIASES` and `CHAPTER_ALIASES` deleted from `config/navigation.js`, and `parseHash` simplified to match. No one had bookmarked or linked the retired addresses.
+
+20. **Forgiving contributor front matter** (2026-11-28)
+   - Test edits from the GitHub web editor (commits `fce5af4`, `5bd71e5`) wrote `contributors: Name (Affiliation)` on one line, which the strict parser rejected, failing the deploy until `863ca77` fixed the format. The deploy check worked as intended (the live site stayed on the last good build).
+   - `parseChapterFile` now accepts any indentation, skips empty slots, reads the one-line form, and lower-cases `status` (see Content schema → Chapter files). A contributor with no name is skipped instead of being an error.
+   - All chapter files except Forests (already credited) replaced `contributors: []` with an empty `- name:` / `role:` slot. `CONTRIBUTING.md` "Credit yourself" updated.
 ---
 
 ## In Progress

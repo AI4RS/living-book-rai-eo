@@ -32,7 +32,7 @@ const stripComment = (value) => {
   return value.trimEnd();
 };
 
-// Parse the front matter block, which has one fixed shape:
+// Parse the front matter block:
 //
 //   ---
 //   status: draft
@@ -41,8 +41,16 @@ const stripComment = (value) => {
 //       role: Researcher, Example University
 //   ---
 //
-// (or `contributors: []`). Returns { data, body, errors, warnings }; errors
-// and warnings are plain-language messages. Never throws.
+// The reader is forgiving, because people edit it by hand in the browser:
+//   - indentation doesn't matter (any spaces, tabs, or none);
+//   - an empty slot ("- name:" / "role:" with nothing after them) is skipped;
+//   - "contributors: Jane Doe (Example University)" on one line is one person,
+//     with the text in brackets as the role; "contributors: []" is none;
+//   - a new "name:" without a "-" starts the next person;
+//   - status is read case-insensitively ("Ready" works).
+// Returns { data, body, errors, warnings }; errors and warnings are
+// plain-language messages. Never throws. Errors are kept to what can't be
+// guessed: a missing or unclosed block, a status other than draft or ready.
 export function parseChapterFile(text) {
   const errors = [];
   const warnings = [];
@@ -61,79 +69,75 @@ export function parseChapterFile(text) {
     return { data, body: "", errors, warnings };
   }
 
-  let list = null; // the open "contributors:" list
-  let item = null; // the contributor being read
+  const people = [];
+  let inContributors = false;
+  let person = null;
   const seen = new Set();
+  const field = (line) => line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
 
   for (let i = 1; i < end; i += 1) {
     const lineNo = i + 1;
-    const raw = stripComment(lines[i]);
-    if (!raw.trim()) continue;
-    const indent = raw.length - raw.trimStart().length;
-    const line = raw.trim();
+    let line = stripComment(lines[i]).trim();
+    if (!line) continue;
 
-    if (indent === 0) {
-      list = null;
-      item = null;
-      const m = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
-      if (!m) {
-        errors.push(`Line ${lineNo} ("${line}") is not a "field: value" line.`);
+    if (inContributors) {
+      if (line.startsWith("-")) {
+        person = { name: "", role: "" };
+        people.push(person);
+        line = line.slice(1).trim();
+        if (!line) continue;
+      }
+      const m = field(line);
+      const key = m?.[1].toLowerCase();
+      if (key === "name" || key === "role") {
+        if (!person || (key === "name" && person.name)) {
+          person = { name: "", role: "" };
+          people.push(person);
+        }
+        person[key] = unquote(m[2]);
         continue;
       }
-      const [, key, value] = m;
-      if (seen.has(key)) errors.push(`Line ${lineNo}: the field "${key}" appears twice. Keep one.`);
-      seen.add(key);
-      if (key === "status") {
-        const status = unquote(value);
-        if (!STATUSES.includes(status)) {
-          errors.push(`Line ${lineNo}: status is "${status}". It must be "draft" or "ready".`);
-        } else {
-          data.status = status;
-        }
-      } else if (key === "contributors") {
-        if (value === "[]") continue;
-        if (value !== "") {
-          errors.push(
-            `Line ${lineNo}: write "contributors: []" for none, or "contributors:" followed by "  - name: ..." lines.`,
-          );
-          continue;
-        }
-        list = data.contributors;
-      } else {
-        warnings.push(`Line ${lineNo}: unknown field "${key}" is ignored. Use "status" and "contributors".`);
+      if (!m) {
+        warnings.push(`Line ${lineNo} ("${line}") is ignored. Write contributors as "- name: ..." and "role: ..." lines.`);
+        continue;
       }
-      continue;
+      inContributors = false; // another top-level field
     }
 
-    if (!list) {
-      errors.push(`Line ${lineNo} ("${line}") is indented but does not belong to "contributors:".`);
-      continue;
-    }
-    const isNew = line.startsWith("- ");
-    const m = (isNew ? line.slice(2).trim() : line).match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
+    const m = field(line);
     if (!m) {
-      errors.push(`Line ${lineNo} ("${line}") should look like "- name: Jane Doe" or "role: Researcher".`);
+      errors.push(`Line ${lineNo} ("${line}") is not a "field: value" line.`);
       continue;
     }
-    if (isNew) {
-      item = {};
-      list.push(item);
-    } else if (!item) {
-      errors.push(`Line ${lineNo}: start each contributor with "- name: ...".`);
-      continue;
+    const key = m[1].toLowerCase();
+    const value = m[2].trim();
+    if (seen.has(key)) errors.push(`Line ${lineNo}: the field "${key}" appears twice. Keep one.`);
+    seen.add(key);
+
+    if (key === "status") {
+      const status = unquote(value).trim().toLowerCase();
+      if (STATUSES.includes(status)) data.status = status;
+      else errors.push(`Line ${lineNo}: status is "${unquote(value)}". It must be "draft" or "ready".`);
+    } else if (key === "contributors") {
+      const single = unquote(value);
+      if (single === "") {
+        inContributors = true;
+        person = null;
+      } else if (!/^\[\s*\]$/.test(single)) {
+        const bracket = single.match(/^(.*?)\s*\((.*)\)\s*$/);
+        people.push(bracket ? { name: bracket[1], role: bracket[2] } : { name: single, role: "" });
+      }
+    } else {
+      warnings.push(`Line ${lineNo}: unknown field "${m[1]}" is ignored. Use "status" and "contributors".`);
     }
-    const [, key, value] = m;
-    if (key !== "name" && key !== "role") {
-      warnings.push(`Line ${lineNo}: unknown contributor field "${key}" is ignored. Use "name" and "role".`);
-      continue;
-    }
-    item[key] = unquote(value);
   }
 
-  data.contributors.forEach((person, index) => {
-    if (!person.name) errors.push(`Contributor ${index + 1} has no name. Add "name: ..." to it.`);
+  people.forEach(({ name, role }) => {
+    if (!name && role) warnings.push(`A contributor has a role ("${role}") but no name, so it is not shown. Add the name after "name:".`);
   });
-  data.contributors = data.contributors.filter((person) => person.name);
+  data.contributors = people
+    .filter(({ name }) => name)
+    .map(({ name, role }) => (role ? { name, role } : { name }));
 
   return { data, body: lines.slice(end + 1).join("\n"), errors, warnings };
 }

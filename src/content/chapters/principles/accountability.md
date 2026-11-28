@@ -1,6 +1,8 @@
 ---
 status: draft
-contributors: []
+contributors:
+  - name:
+    role:
 ---
 
 ## Opening

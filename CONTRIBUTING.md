@@ -106,18 +106,28 @@ A link to a website: [NIST AI RMF](https://doi.org/10.6028/NIST.AI.100-1).
 
 ## 5. Credit yourself
 
-Each file starts with a short block between two `---` lines, called front matter:
+Each file starts with a short block between two `---` lines, called front matter. In a new chapter it looks like this:
 
 ```md
 ---
 status: draft
 contributors:
-  - name: Jane Doe
-    role: Researcher, Example University
+  - name:
+    role:
 ---
 ```
 
-- **contributors:** add yourself with your name and a short role and affiliation, indented exactly as shown (two spaces before `-`, four before `role`). Add one `- name:` entry per person. An empty list is written `contributors: []`. Replace the `[]` when you add the first person.
+- **contributors:** type your name after `name:` and a short role and affiliation after `role:`, for example:
+
+  ```md
+  contributors:
+    - name: Jane Doe
+      role: Researcher, Example University
+    - name: John Smith
+      role: PhD candidate, Another University
+  ```
+
+  For each extra person, copy the `- name:` and `role:` lines. Don't worry about the exact indentation. An empty `name:` is simply not shown.
 - **status:** keep `draft` while the chapter is in progress; the page then shows a "Draft" banner. Change it to `ready` when the chapter is done, and the banner disappears.
 
 ## 6. Option A: edit in the browser
