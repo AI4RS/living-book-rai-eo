@@ -24,15 +24,15 @@ Each chapter is one Markdown file in `src/content/chapters/`. You don't need to 
 | Principles | Privacy | [`principles/privacy.md`](src/content/chapters/principles/privacy.md) |  |
 | Principles | Robustness & security | [`principles/robustness-security.md`](src/content/chapters/principles/robustness-security.md) |  |
 | Principles | Uncertainty & reliability | [`principles/uncertainty-reliability.md`](src/content/chapters/principles/uncertainty-reliability.md) |  |
-| Principles | Sustainability (Green AI) | [`principles/sustainability.md`](src/content/chapters/principles/sustainability.md) |  |
+| Principles | Sustainability (Green AI) | [`principles/sustainability.md`](src/content/chapters/principles/sustainability.md) | Pedram Ghamisi |
 | Principles | Human oversight & agency | [`principles/human-oversight-agency.md`](src/content/chapters/principles/human-oversight-agency.md) |  |
 | Principles | Accountability | [`principles/accountability.md`](src/content/chapters/principles/accountability.md) |  |
 | Principles | Social impact | [`principles/social-impact.md`](src/content/chapters/principles/social-impact.md) |  |
 | Applications | Agriculture & food security | [`applications/agriculture.md`](src/content/chapters/applications/agriculture.md) |  |
-| Applications | Forests | [`applications/forests.md`](src/content/chapters/applications/forests.md) |  |
-| Applications | Hazards & disaster response | [`applications/hazards.md`](src/content/chapters/applications/hazards.md) |  |
+| Applications | Forests | [`applications/forests.md`](src/content/chapters/applications/forests.md) | Aldino Rizaldy |
+| Applications | Hazards & disaster response | [`applications/hazards.md`](src/content/chapters/applications/hazards.md) | Yao Sun |
 | Applications | Urban & public health | [`applications/urban-health.md`](src/content/chapters/applications/urban-health.md) |  |
-| Applications | Climate | [`applications/climate.md`](src/content/chapters/applications/climate.md) |  |
+| Applications | Climate | [`applications/climate.md`](src/content/chapters/applications/climate.md) | Kasra Rafiezadeh Shahi |
 | Applications | Security & critical infrastructure | [`applications/security-infrastructure.md`](src/content/chapters/applications/security-infrastructure.md) |  |
 
 The chapter's title, its one-line summary under the title and (for the Lifecycle) its NIST stage are not in the file. The maintainers keep them with the site's structure. If you think one should change, say so in your issue.
