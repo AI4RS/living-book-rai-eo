@@ -4,8 +4,8 @@ import BannerPattern from "./BannerPattern";
 const HOME_LEAD =
   "A living reference for building, evaluating, and deploying EO models that work fairly, safely, and accountably.";
 
-// The three ways into the book; the first is the primary button.
-const HERO_LINKS = [PAGES.lifecycle, PAGES.principles, PAGES.applications];
+// The ways into the book; the first is the primary button.
+const HERO_LINKS = [PAGES.lifecycle, PAGES.principles, PAGES.applications, PAGES.simulator];
 
 const heroButton =
   "inline-flex min-h-[52px] w-full items-center justify-center px-6 text-[17px] font-bold transition-colors focus-visible:outline-white sm:w-auto";

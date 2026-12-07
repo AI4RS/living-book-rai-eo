@@ -1,13 +1,20 @@
-import { ArrowRight, BookOpen, Map, RefreshCw } from "lucide-react";
+import { ArrowRight, BookOpen, Map, RefreshCw, Waves } from "lucide-react";
 import ChapterSection from "../components/ChapterSection";
 import TeamList from "../components/TeamList";
 import { EXTERNAL_LINKS, PAGES, hrefFor } from "../config/navigation";
 import { WHO_WE_ARE } from "../content/team";
 
+const WHAT_IT_IS =
+  "Responsible AI in Earth Observation is the practice of designing, building and using AI systems that turn satellite, aerial and other remote sensing data into maps and decisions in a way that is transparent, fair, robust and accountable. It covers the whole lifecycle, from defining the problem and acquiring imagery to validating models across space and time, delivering map products, and watching their effects on people and the planet. This living book gathers the questions, practices and cases that help EO scientists, developers and users put these principles into practice.";
+
+const WHY_IT_MATTERS =
+  "AI-derived maps increasingly inform decisions about food, forests, disasters, cities and climate, often for places and people far from those who built the models. A model trained in one region can fail quietly in another, uncertainty can disappear between a model output and a policy brief, and imagery can reveal sensitive information about communities who never agreed to be mapped. Because these problems are hard to see in a finished map, responsibility has to be built in at every stage, so that EO products can be trusted, their limits are clear, and the people they affect are served rather than harmed.";
+
 const ENTRIES = [
   { page: PAGES.lifecycle, icon: RefreshCw },
   { page: PAGES.principles, icon: BookOpen },
   { page: PAGES.applications, icon: Map },
+  { page: PAGES.simulator, icon: Waves },
 ];
 
 function EntryCard({ page, icon: Icon }) {
@@ -31,12 +38,12 @@ export default function Home() {
     <article className="space-y-10">
       <ChapterSection
         title="What Responsible AI in EO is"
-        intro="To be written."
+        intro={WHAT_IT_IS}
         className="border-t-0 pt-0"
       />
-      <ChapterSection title="Why it matters" intro="To be written." />
+      <ChapterSection title="Why it matters" intro={WHY_IT_MATTERS} />
       <ChapterSection title="How to read the book">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {ENTRIES.map((entry) => (
             <EntryCard key={entry.page.id} {...entry} />
           ))}

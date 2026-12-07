@@ -6,7 +6,7 @@ The project is a deployed **Responsible AI (RAI) in Earth Observation (EO) Livin
 
 The site is organized as **Home + Lifecycle + Principles + Applications + Simulator**:
 
-- **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts), and who we are (the people behind the book, plus a line on contributing).
+- **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts and the Simulator), and who we are (the people behind the book, plus a line on contributing).
 - **Lifecycle** has a landing page and one chapter per lifecycle stage (seven stages, numbered).
 - **Principles** has a landing page and one chapter per principle: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Sustainability (Green AI), Human oversight & agency, Accountability, Social impact. It replaces the former Lifecycle Questions page.
 - **Applications** has a landing page and one chapter per application domain.
@@ -57,7 +57,7 @@ src/
                           disclosure), DraftBanner, PageBanner, TeamList,
                           HomeHero, BannerPattern, SiteFooter
   pages/
-    Home.jsx              Placeholder sections, entry cards, and Who we are
+    Home.jsx              What it is / why it matters, entry cards, and Who we are
     PartLanding.jsx       The one landing page for Lifecycle, Principles and Applications
     ChapterPage.jsx       The one template for every chapter, ending with Previous / Next
   labs/
@@ -137,7 +137,7 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 - **Branding:** none. The book names no working group, organization, or initiative. All IEEE GRSS and IADF identification (logos, links, names) was removed on 2026-10-26, and the WG-RAI credit on 2026-11-06; the logo files (`src/assets/IADF.webp`, `src/assets/grss-logo.svg`) and the earlier wording are in git history.
 - **Layout:**
   - **Header (all pages):** white bar with the serif bold site title and a muted description line ("by lifecycle stage, by principle, or by application area"; hidden on phone). The title links Home. The main nav sits below. A "Skip to content" link appears on keyboard focus and moves focus to `<main>` (it does not change the hash route).
-  - **Home hero:** full-width accent band (`components/HomeHero.jsx`). It has an eyebrow, serif H1, lead, three square buttons (Lifecycle, Principles, Applications; the first is filled), and the decorative pixel mosaic (see Banner motif).
+  - **Home hero:** full-width accent band (`components/HomeHero.jsx`). It has an eyebrow, serif H1, lead, four square buttons (Lifecycle, Principles, Applications, Simulator; the first is filled), and the decorative pixel mosaic (see Banner motif).
   - **Page banner (all other pages):** a slim accent band (`components/PageBanner.jsx`) under the header, showing the page `label` and its `tagline` from `config/navigation.js`, with the same pixel mosaic. Every page therefore has white header → blue band → content; Home's band is the tall hero.
   - **Banner motif: pixel mosaic** (`components/BannerPattern.jsx`, replaced the GRSS-style dotted ellipse on 2026-12-07). A zoomed-in raster tile: square 22px cells with 2px gaps, sharp corners, `#D8E8F8` at four opacities (0.08 / 0.16 / 0.26 / 0.38) picked from smooth seeded value noise so neighbouring cells correlate like imagery, about 2.5% brighter highlight cells (0.55) and a few empty no-data cells. Inline SVG of `<rect>`s, `aria-hidden`, absolutely positioned on the right behind the text (text container `relative z-10`), anchored at the right edge and vertically centered, so short banners show a thinner slice at the same cell size. It covers the right 45% of the banner and thins out toward the left (cells skipped more often and fainter; no CSS gradient), gone well before the text column. Below 1280px banner width, where the text runs close to the right edge: 35% width, about half opacity, no highlights (text over it stays at ≥4.5:1); below 640px cells are 16.5px. Deterministic (fixed seed, cells counted from the right edge, generated once and cached per column count); the component measures the banner with a `ResizeObserver` only to know how many columns fit. 100–430 rects per banner. Static.
   - **Favicon: 3×3 pixel mosaic** (added 2026-12-07). `public/favicon.svg`: nine 9px cells with 1px blue gaps on a `#2A4A9C` square, light top-left (`#D8E8F8`) to dark bottom-right (`#0B1F4B`) through `#8FAAD6`, `#4F72B8`, `#1F3A80`, echoing the banner mosaic's fade. `public/favicon.ico` (16 + 32 px) and `public/apple-touch-icon.png` (180 px, opaque) are generated from the SVG by `npm run icons` (`scripts/make-favicons.mjs`, dev dependency `@resvg/resvg-js`); rerun it and commit the outputs after changing the SVG. Linked in `index.html` as `/favicon.svg` etc., which Vite rewrites to `/living-book-rai-eo/…`; `theme-color` `#2A4A9C`.
