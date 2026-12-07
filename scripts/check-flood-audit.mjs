@@ -1,4 +1,4 @@
-// Checks the Worked example (#/simulator) logic against the results the spec
+// Checks the Simulator (#/simulator) logic against the results the spec
 // expects at default settings. Run: npm run check:flood-audit
 import assert from "node:assert/strict";
 import {

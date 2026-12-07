@@ -21,7 +21,7 @@ import {
 } from "./floodAuditData";
 import { WORLD_LAND_PATH } from "./worldLand";
 
-// Worked example: auditing an AI flood map (#/simulator). Four steps over the
+// Simulator: auditing an AI flood map (#/simulator). Four steps over the
 // Sen1Floods11 results in floodAuditData.js; a world map above the steps
 // recolours with each step's answer. React state only.
 //
@@ -582,6 +582,7 @@ function StepFairness({ method, setMethod, passPct, setPassPct, selectedId, onSe
   const fails = TEST_REGIONS.filter((r) => !passesFairness(r, method, passPct)).length;
   return (
     <div className="space-y-5">
+      <p className="max-w-prose leading-relaxed">{s.howTo}</p>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-10">
         <div>
           <p className="section-label mb-2">{s.method}</p>
@@ -996,7 +997,11 @@ export default function FloodAuditTab() {
 
   return (
     <div className="space-y-8">
-      <p className="max-w-prose text-lg leading-relaxed">{TEXT.intro}</p>
+      <div className="max-w-prose space-y-3 text-lg leading-relaxed">
+        {TEXT.intro.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
 
       <WorldMap
         step={step}

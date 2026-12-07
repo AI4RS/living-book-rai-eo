@@ -4,7 +4,7 @@
 
 The project is a deployed **Responsible AI (RAI) in Earth Observation (EO) Living Book** built with React + Vite and hosted on GitHub Pages.
 
-The site is organized as **Home + Lifecycle + Principles + Applications + Worked example** (route `#/simulator`):
+The site is organized as **Home + Lifecycle + Principles + Applications + Simulator**:
 
 - **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts), and who we are (the people behind the book, plus a line on contributing).
 - **Lifecycle** has a landing page and one chapter per lifecycle stage (seven stages, numbered).
@@ -12,7 +12,7 @@ The site is organized as **Home + Lifecycle + Principles + Applications + Worked
 - **Applications** has a landing page and one chapter per application domain.
 
 Each part is navigated with a left-side chapter list (Overview + chapters) instead of a row of sub-tabs; see **Navigation pattern**.
-- **Worked example** (nav label; route id still `simulator`, so `#/simulator` links work) holds the Sen1Floods11 flood-map audit, "Worked example: auditing an AI flood map" (`labs/FloodAuditTab.jsx`): four steps (Overall score, Fairness, Uncertainty & reliability, Your decision) over a world map of the 11 flood regions. See Completed Tasks 22.
+- **Simulator** (`#/simulator`) holds the Sen1Floods11 flood-map audit (U-Net vs. Otsu thresholding) (`labs/FloodAuditTab.jsx`): four steps (Overall score, Fairness, Uncertainty & reliability, Your decision) over a world map of the 11 flood regions. See Completed Tasks 22.
 
 The book is currently an **outline**: each chapter is a Markdown file (`src/content/chapters/<part>/<id>.md`) whose sections all still read "To be written.", so every chapter page shows its section headings with placeholders and a draft banner. Contributors write chapters by editing those files and opening a pull request (see `CONTRIBUTING.md`). All earlier chapter content (cases, question guidance, application copy) was removed in the restructure and can be recovered from git history (last present at `abe84e6`). That includes the evidence-backed tree-mapping case built on Rizaldy et al. (2026), which was the book's only cited case.
 
@@ -61,7 +61,7 @@ src/
     PartLanding.jsx       The one landing page for Lifecycle, Principles and Applications
     ChapterPage.jsx       The one template for every chapter, ending with Previous / Next
   labs/
-    FloodAuditTab.jsx     Worked example page (#/simulator): map, 4 steps, sources. React state only
+    FloodAuditTab.jsx     Simulator page (#/simulator): map, 4 steps, sources. React state only
     floodAuditData.js     Every number and label of that page, plus small pure helpers (pass
                           marks, problem tags, averages). Plain ES module, also used by scripts
     worldLand.js          Generated land outline (one SVG path); don't edit by hand
@@ -69,7 +69,7 @@ tailwind.config.js        Maps token names to the CSS variables; border radius o
 public/figures/<part>/<id>/  Chapter figures (created when the first figure is added)
 scripts/check-chapters.mjs   The chapter check (npm run check:chapters; also runs before build)
 scripts/build-world-path.mjs Rebuilds labs/worldLand.js from Natural Earth 1:110m land (no packages)
-scripts/check-flood-audit.mjs Asserts the worked example's expected results (npm run check:flood-audit)
+scripts/check-flood-audit.mjs Asserts the Simulator's expected results (npm run check:flood-audit)
 .github/                  deploy.yml, check.yml (PR check), pull_request_template.md,
                           ISSUE_TEMPLATE/chapter.md ("Write or improve a chapter")
 CONTRIBUTING.md           Contributor guide: chapter table, what goes in each section, Markdown,
@@ -271,8 +271,9 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
    - Label, id (`energy-efficiency` → `sustainability`, so `#/principles/sustainability`) and chapter file (`principles/sustainability.md`) changed. Tagline unchanged. No redirect from the old id (see item 19).
 
 22. **Simulator route replaced by the Sen1Floods11 flood-map audit** (2026-12-07)
-   - Replaces the "coming soon" placeholder (`pages/SimulatorPage.jsx`, deleted; last present at `fede789`). The Flood Hub worked example was never applied to this repo, so there was nothing of it to remove.
-   - Nav: route id `simulator` kept; `label` "Worked example", `longLabel` "Worked example: auditing an AI flood map" (the page banner shows `longLabel` when a page has one), new tagline.
+   - Replaces the "coming soon" placeholder (`pages/SimulatorPage.jsx`, deleted; last present at `fede789`). The planned Flood Hub example was never applied to this repo, so there was nothing of it to remove.
+   - Nav: id and label stay `simulator` / "Simulator" (briefly labelled differently in `b8b9773`, reverted the same day at the user's request); new tagline. Don't rename the page.
+   - Intro names the dataset (Sen1Floods11, Sentinel-1 radar, 11 flood events, hand-drawn water), the task (segmentation: water or not water per pixel) and the two methods (U-Net vs. Otsu thresholding). The Sources line calls the numbers "our own experiment" (no manuscript mention on the page).
    - Page (`labs/FloodAuditTab.jsx`): world map (equirectangular, 75°N–60°S, one circle per region sized by √test images, Bolivia dashed as not in training) that recolours per step; step tabs + Back / Next; 1 Overall score (0.66 vs 0.55), 2 Fairness (method toggle, pass-mark slider 60–100%, dot plot with 95% ranges, live fail counter), 3 Uncertainty & reliability (pooled / per-region, wrong / missed water, bar chart against the 90% promise and 85% pass), 4 Your decision (per-region choice, presets, live average and "problems without a warning"); Data and sources. Map circles and chart rows select each other.
    - **Numbers** live only in `labs/floodAuditData.js` and come from our experiment report (Section 7 of the manuscript in review): IoU means over 5 runs, 95% bootstrap ranges over images per region. Don't change or re-round them. `npm run check:flood-audit` asserts the expected results (fails per step, averages 0.63 / 0.58 / 0.64, unwarned problems 5 / 3 / 0).
    - **Map coordinates are computed**, not approximate: the mean centre of each region's hand-labelled images, from the bounding boxes of all 446 items in the public Sen1Floods11 v1.1 STAC catalog. Fallback coordinates are kept in the data file but unused.
@@ -333,7 +334,7 @@ No hard engineering blockers.
    - The Fairness Lab was removed rather than kept as filler. Chapters get an interactive element only when one is genuinely useful to readers.
 
 7. **No made-up numbers on the site**
-   - The dummy Integrated Simulator was removed rather than kept as an illustration. The Worked example now runs on our own Sen1Floods11 experiment results; any interactive page must do the same (real model or published results).
+   - The dummy Integrated Simulator was removed rather than kept as an illustration. The Simulator now runs on our own Sen1Floods11 experiment results; any interactive page must do the same (real model or published results).
 
 8. **Lightweight SVG/CSS visualizations instead of map SDKs**
 
@@ -350,13 +351,13 @@ No hard engineering blockers.
 2. **No references yet**
 
 3. **No automated tests**
-   - Changes are validated by `npm run build` (which runs the chapter check first), `npm run check:flood-audit` for the worked example's logic, a server-side render of every route, and manual visual checks.
+   - Changes are validated by `npm run build` (which runs the chapter check first), `npm run check:flood-audit` for the Simulator's logic, a server-side render of every route, and manual visual checks.
 
 4. **GitHub Pages live/stale mismatch** (see In Progress)
 
 ### Open questions
 
-- **Worked example:** cite the manuscript properly once it is published (the Sources line now says "manuscript in review").
+- **Simulator:** once the manuscript is published, decide whether the Sources line should cite it (it now says "our own experiment").
 
 ---
 

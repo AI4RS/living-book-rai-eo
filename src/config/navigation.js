@@ -32,8 +32,7 @@ export const PAGES = {
   // Id kept as "simulator" so old #/simulator links still work.
   simulator: {
     id: "simulator",
-    label: "Worked example",
-    longLabel: "Worked example: auditing an AI flood map",
+    label: "Simulator",
     tagline: "Check an AI flood map region by region, and decide where you would trust it.",
   },
 };

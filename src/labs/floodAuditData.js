@@ -1,4 +1,4 @@
-// Every number and text label of the Worked example page ("auditing an AI flood
+// Every number and text label of the Simulator page ("auditing an AI flood
 // map", #/simulator). Numbers come from our Sen1Floods11 experiment report
 // (Section 7 of the manuscript in review). Do not change or re-round them.
 //
@@ -224,9 +224,10 @@ export const PRESETS = [
 // ---------------------------------------------------------------------------
 // Text.
 export const TEXT = {
-  title: "Worked example: auditing an AI flood map",
-  intro:
-    "Radar satellites can map floods through clouds. Here an AI model and a simple method map flood water in images from 11 flood events on six continents, and you check whether the AI model can be trusted everywhere.",
+  intro: [
+    "This simulator uses Sen1Floods11, a public dataset of radar satellite images (Sentinel-1) from 11 flood events on six continents. Radar sees through clouds, so it can map floods while the storm is still overhead. In each image, experts drew by hand which pixels are water. The task is segmentation: label every pixel of an image as water or not water.",
+    "Two methods do this task and are compared here: an AI model (U-Net), a deep learning network for image segmentation, against simple thresholding with Otsu's method, which calls a pixel water when it is darker on radar than a cut-off computed from the image itself. You check, step by step, whether the AI model can be trusted everywhere.",
+  ],
   iou: "The score (IoU) measures how well the mapped water overlaps the water experts drew: 1 is perfect, 0 is no overlap.",
   whatThisShows: "What this shows",
   notInTraining: "Not in training",
@@ -270,6 +271,8 @@ export const TEXT = {
     counter: (fails, total) => `${fails} of ${total} regions fail`,
     callout:
       "Over all images the AI model scores 0.66, but in Pakistan, Somalia and Ghana it falls below the pass mark. Only Pakistan is clearly below: the other two have wide ranges because each region has only 4 to 14 test images. Thresholding struggles in Pakistan and Somalia too: there, dry ground looks as dark as water on radar. In Bolivia, which the AI model never saw in training, thresholding is better.",
+    howTo:
+      "A region passes if its score is at least the pass mark, set by default to 80% of the method's overall score. You can change the pass mark from 60% to 100% with the slider, and switch between the AI model and thresholding.",
     noInterval: "No ranges for thresholding.",
     principle: { label: "Book principle: Fairness", href: "#/principles/fairness" },
   },
@@ -322,7 +325,7 @@ export const TEXT = {
     data: "Data: Sen1Floods11 v1.1, hand-labelled images (Bonafilia et al. 2020, CVPR Workshops).",
     dataLink: "https://github.com/cloudtostreet/Sen1Floods11",
     numbers:
-      "Numbers: our worked example (manuscript in review). Scores are means over 5 training runs; ranges are 95% bootstrap intervals over images within each region.",
+      "Numbers: our own experiment, training a U-Net on Sen1Floods11 and comparing it with Otsu thresholding on the same test images. Scores are means over 5 training runs; ranges are 95% bootstrap intervals over images within each region.",
     passMarks:
       "Pass marks: a region passes Fairness if its score is at least 80% of the overall score (the four-fifths rule). A region passes Uncertainty & reliability if confident calls are right at least 85% of the time (90% promised, 5 points of tolerance).",
   },
