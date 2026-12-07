@@ -65,6 +65,8 @@ src/
     floodAuditData.js     Every number and label of that page, plus small pure helpers (pass
                           marks, problem tags, averages). Plain ES module, also used by scripts
     worldLand.js          Generated land outline (one SVG path); don't edit by hand
+    floodAuditImages.json One entry per test / Bolivia image (103): id, region, lat, lon, iouUnet,
+                          iouThresh (mean over 5 runs; null = no score). From results/*_chips.csv
 tailwind.config.js        Maps token names to the CSS variables; border radius overridden to 0
 public/figures/<part>/<id>/  Chapter figures (created when the first figure is added)
 scripts/check-chapters.mjs   The chapter check (npm run check:chapters; also runs before build)
@@ -283,7 +285,7 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
    - **Map coordinates are computed**, not approximate: the mean centre of each region's hand-labelled images, from the bounding boxes of all 446 items in the public Sen1Floods11 v1.1 STAC catalog. Fallback coordinates are kept in the data file but unused.
    - Land outline: `scripts/build-world-path.mjs` (Natural Earth 1:110m land, public domain; clipped, projected, simplified; ~25 KB). No new dependencies; the page loads nothing from the network.
    - `option-btn` class restored to `index.css` (same style as before item 16). Pass / fail colours `#009E73` / `#b42318` are page-specific constants in the data file, not design tokens.
-   - Part B (one dot per image on the map) waits for `src/labs/floodAuditImages.json`; a TODO in `FloodAuditTab.jsx` points to it.
+   - **Per-image map (Part B, 2026-12-07):** a Regions | Images toggle on the map. In Images mode each of the 103 images is a dot at its own centre, pushed apart so none overlap, coloured on a one-hue blue ramp (light = score 0, dark = 1; `COLORS.sequential`) with a legend; images with no score are hollow. The region circle becomes an outline in the step's colour that encloses its dots. Step 2 dots follow the method toggle; other steps show the AI model's score. Hover or tap a dot for its id and both scores.
    - Verified at 390 and 1280px (`npm run build && npm run preview`, headless Chrome): no horizontal scroll, every control updates map / chart / counter / callouts / results panel, keyboard step navigation, no console errors.
 
 ---

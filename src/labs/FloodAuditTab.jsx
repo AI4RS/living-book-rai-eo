@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   COLORS,
   HELD_OUT,
@@ -20,14 +20,16 @@ import {
   unwarnedProblems,
 } from "./floodAuditData";
 import { WORLD_LAND_PATH } from "./worldLand";
+// One entry per test image and Bolivia image: id, region, lat, lon (image
+// centre), iouUnet, iouThresh (mean over the 5 runs; null when there is no
+// score). Made from the experiment's results/*_chips.csv.
+import IMAGES from "./floodAuditImages.json";
 
 // Simulator: auditing an AI flood map (#/simulator). Four steps over the
 // Sen1Floods11 results in floodAuditData.js; a world map above the steps
 // recolours with each step's answer. React state only.
-//
-// TODO (Part B of the spec, "One dot per image on the map"): when
-// src/labs/floodAuditImages.json exists, add a Regions | Images map toggle
-// that draws one dot per test image coloured by its score.
+// The map has a Regions | Images toggle: in Images mode each test image is a
+// dot coloured by its own score.
 
 const fmt2 = (n) => n.toFixed(2);
 const mark = (pass) => (pass ? "✓" : "✕");
@@ -160,18 +162,105 @@ function labelPlacement(pos, cx, cy, r, fs) {
   return { x: cx, y: cy + gap + fs * 0.8, anchor: "middle" };
 }
 
+// Per-image dots: start at each image's projected centre, then push dots
+// apart until none overlap (on phones, neighbouring regions' dots touch too).
+// Deterministic.
+function layoutImageDots(radius) {
+  const dots = IMAGES.map((image) => ({
+    ...image,
+    regionId: image.region.toLowerCase(),
+    ...project(image.lat, image.lon),
+  }));
+  const minDist = 2 * radius + MAP.dotGap;
+  for (let iter = 0; iter < 120; iter++) {
+    let moved = false;
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const a = dots[i];
+        const b = dots[j];
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let dist = Math.hypot(dx, dy);
+        if (dist >= minDist) continue;
+        if (dist < 1e-6) {
+          dx = Math.cos(i + j);
+          dy = Math.sin(i + j);
+          dist = 1;
+        }
+        const push = (minDist - dist) / 2 / dist;
+        a.x -= dx * push;
+        a.y -= dy * push;
+        b.x += dx * push;
+        b.y += dy * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return dots;
+}
+
+// Score 0..1 -> colour on the sequential ramp (linear between its steps).
+function sequentialColor(score) {
+  const ramp = COLORS.sequential;
+  const t = Math.min(1, Math.max(0, score)) * (ramp.length - 1);
+  const i = Math.min(ramp.length - 2, Math.floor(t));
+  const f = t - i;
+  const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
+  const a = rgb(ramp[i]);
+  const b = rgb(ramp[i + 1]);
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`;
+}
+
+const imageScoreKey = (method) => (method === "thresh" ? "iouThresh" : "iouUnet");
+
 function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
   const [hoverId, setHoverId] = useState(null);
   const [focusId, setFocusId] = useState(null);
+  const [mode, setMode] = useState("regions");
+  const [tipImageId, setTipImageId] = useState(null);
   const tipId = hoverId ?? focusId ?? selectedId;
   const fs = isPhone ? MAP.phoneLabelSize : MAP.labelSize;
+  const showImages = mode === "images";
+  // Step 2 follows its method toggle; every other step shows the AI model.
+  const dotMethod = step === 1 ? state.fairMethod : "unet";
+  const dotRadius = isPhone ? MAP.phoneImageDotRadius : MAP.imageDotRadius;
+  const dots = useMemo(() => layoutImageDots(dotRadius), [dotRadius]);
+  // Images mode: each region's outline grows to enclose its dots, and its
+  // label sits outside the outline.
+  const clusterRadius = useMemo(() => {
+    const out = {};
+    for (const dot of dots) {
+      const c = project(byId[dot.regionId].lat, byId[dot.regionId].lon);
+      const d = Math.hypot(dot.x - c.x, dot.y - c.y) + dotRadius + 1.5;
+      out[dot.regionId] = Math.max(out[dot.regionId] ?? 0, d);
+    }
+    return out;
+  }, [dots, dotRadius]);
 
-  const tipRegion = tipId ? byId[tipId] : null;
-  const tipPos = tipRegion ? project(tipRegion.lat, tipRegion.lon) : null;
+  const tipImage = showImages && tipImageId ? dots.find((d) => d.id === tipImageId) : null;
+  const tipRegion = !tipImage && tipId ? byId[tipId] : null;
+  const tipPos = tipImage ?? (tipRegion ? project(tipRegion.lat, tipRegion.lon) : null);
   const tipView = tipRegion ? regionView(tipRegion, step, state) : null;
+  const scoreText = (v) => (v == null ? TEXT.map.noScore : fmt2(v));
 
   return (
     <div className="card relative overflow-hidden p-2 sm:p-3">
+      <div className="mb-2 flex flex-wrap items-center gap-3 px-1">
+        <span className="section-label">{TEXT.map.label}</span>
+        <Toggle
+          label={TEXT.map.label}
+          value={mode}
+          onChange={(m) => {
+            setMode(m);
+            setTipImageId(null);
+          }}
+          options={[
+            ["regions", TEXT.map.modes.regions],
+            ["images", TEXT.map.modes.images],
+          ]}
+        />
+      </div>
       <svg
         viewBox={`0 0 ${MAP.width} ${MAP.height}`}
         className="block h-auto w-full"
@@ -187,7 +276,8 @@ function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
         <path d={WORLD_LAND_PATH} fill={COLORS.land} pointerEvents="none" />
         {REGIONS.map((region) => {
           const { x: cx, y: cy } = project(region.lat, region.lon);
-          const r = circleRadius(region, isPhone);
+          const baseR = circleRadius(region, isPhone);
+          const r = showImages ? Math.max(baseR, clusterRadius[region.id] ?? 0) : baseR;
           const view = regionView(region, step, state);
           const selected = selectedId === region.id;
           const label = labelPlacement(region.labelPos, cx, cy, r, fs);
@@ -231,17 +321,32 @@ function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
                   strokeWidth={1.8}
                 />
               )}
-              <circle
-                cx={cx}
-                cy={cy}
-                r={r}
-                fill={view.fill}
-                fillOpacity={0.9}
-                stroke={region.inTraining ? "#ffffff" : "rgb(var(--color-ink))"}
-                strokeWidth={region.inTraining ? 1 : 1.3}
-                strokeDasharray={region.inTraining ? undefined : "2.5 1.8"}
-                className="motion-safe:transition-colors motion-safe:duration-300"
-              />
+              {showImages ? (
+                // Images mode: the region circle becomes a thin outline in the
+                // step's colour, behind the image dots.
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={r}
+                  fill="none"
+                  stroke={view.fill}
+                  strokeWidth={1.5}
+                  strokeDasharray={region.inTraining ? undefined : "2.5 1.8"}
+                  className="motion-safe:transition-colors motion-safe:duration-300"
+                />
+              ) : (
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={r}
+                  fill={view.fill}
+                  fillOpacity={0.9}
+                  stroke={region.inTraining ? "#ffffff" : "rgb(var(--color-ink))"}
+                  strokeWidth={region.inTraining ? 1 : 1.3}
+                  strokeDasharray={region.inTraining ? undefined : "2.5 1.8"}
+                  className="motion-safe:transition-colors motion-safe:duration-300"
+                />
+              )}
               {view.badge && (
                 <text
                   x={cx + r * 0.75}
@@ -277,9 +382,34 @@ function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
             </g>
           );
         })}
+        {showImages && (
+          <g aria-hidden="true">
+            {dots.map((dot) => {
+              const score = dot[imageScoreKey(dotMethod)];
+              return (
+                <circle
+                  key={dot.id}
+                  cx={dot.x}
+                  cy={dot.y}
+                  r={dotRadius}
+                  fill={score == null ? "#ffffff" : sequentialColor(score)}
+                  stroke={COLORS.dotStroke}
+                  strokeWidth={score == null ? 0.7 : 0.35}
+                  className="cursor-pointer motion-safe:transition-colors motion-safe:duration-300"
+                  onMouseEnter={() => setTipImageId(dot.id)}
+                  onMouseLeave={() => setTipImageId(null)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setTipImageId(tipImageId === dot.id ? null : dot.id);
+                  }}
+                />
+              );
+            })}
+          </g>
+        )}
       </svg>
 
-      {tipRegion && (
+      {tipPos && (tipImage || tipRegion) && (
         <div
           role="status"
           className="pointer-events-none absolute z-10 w-52 border border-line-strong bg-surface px-3 py-2 text-xs leading-snug text-ink shadow-sm"
@@ -291,16 +421,34 @@ function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
             }, ${tipPos.y / MAP.height < 0.45 ? "18px" : "calc(-100% - 18px)"})`,
           }}
         >
-          <p className="font-semibold">{tipRegion.name}</p>
-          <p>Test images: {tipRegion.testImages}</p>
-          {!tipRegion.inTraining && <p>{TEXT.notInTraining}</p>}
-          {tipView.lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+          {tipImage ? (
+            <>
+              <p className="font-semibold">{byId[tipImage.regionId]?.name ?? tipImage.region}</p>
+              <p>
+                {TEXT.map.image} {tipImage.id}
+              </p>
+              <p>
+                {TEXT.methods.unet} score: {scoreText(tipImage.iouUnet)}
+              </p>
+              <p>
+                {TEXT.methods.thresh} score: {scoreText(tipImage.iouThresh)}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold">{tipRegion.name}</p>
+              <p>Test images: {tipRegion.testImages}</p>
+              {!tipRegion.inTraining && <p>{TEXT.notInTraining}</p>}
+              {tipView.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </>
+          )}
         </div>
       )}
 
       <MapLegend step={step} />
+      {showImages && <ImageLegend method={dotMethod} />}
     </div>
   );
 }
@@ -320,6 +468,34 @@ function LegendDot({ color, dashed, children }) {
       </svg>
       {children}
     </span>
+  );
+}
+
+function ImageLegend({ method }) {
+  const stops = COLORS.sequential;
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs text-muted">
+      <span className="inline-flex items-center gap-1.5">
+        {TEXT.map.dotLegend(method)}: 0
+        <svg width="96" height="10" aria-hidden="true">
+          <defs>
+            <linearGradient id="image-score-ramp">
+              {stops.map((c, i) => (
+                <stop key={c} offset={`${(i / (stops.length - 1)) * 100}%`} stopColor={c} />
+              ))}
+            </linearGradient>
+          </defs>
+          <rect width="96" height="10" fill="url(#image-score-ramp)" />
+        </svg>
+        1
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <svg width="12" height="12" aria-hidden="true">
+          <circle cx="6" cy="6" r="4.5" fill="#ffffff" stroke={COLORS.dotStroke} strokeWidth="1" />
+        </svg>
+        {TEXT.map.noScore}
+      </span>
+    </div>
   );
 }
 

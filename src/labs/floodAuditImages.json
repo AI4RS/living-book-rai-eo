@@ -1,0 +1,826 @@
+[
+ {
+  "id": "Bolivia_103757",
+  "region": "Bolivia",
+  "lat": -14.2351,
+  "lon": -65.2421,
+  "iouUnet": 0.77,
+  "iouThresh": 0.83
+ },
+ {
+  "id": "Bolivia_129334",
+  "region": "Bolivia",
+  "lat": -14.419,
+  "lon": -65.1961,
+  "iouUnet": 0.83,
+  "iouThresh": 0.89
+ },
+ {
+  "id": "Bolivia_195474",
+  "region": "Bolivia",
+  "lat": -15.3849,
+  "lon": -65.3341,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Bolivia_23014",
+  "region": "Bolivia",
+  "lat": -13.5912,
+  "lon": -64.8742,
+  "iouUnet": 0.6,
+  "iouThresh": 0.73
+ },
+ {
+  "id": "Bolivia_233925",
+  "region": "Bolivia",
+  "lat": -12.8093,
+  "lon": -64.6902,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Bolivia_242570",
+  "region": "Bolivia",
+  "lat": -13.1312,
+  "lon": -64.7822,
+  "iouUnet": 0.28,
+  "iouThresh": 0.33
+ },
+ {
+  "id": "Bolivia_290290",
+  "region": "Bolivia",
+  "lat": -13.0392,
+  "lon": -64.8742,
+  "iouUnet": 0.36,
+  "iouThresh": 0.56
+ },
+ {
+  "id": "Bolivia_294583",
+  "region": "Bolivia",
+  "lat": -12.1653,
+  "lon": -64.6902,
+  "iouUnet": 0.72,
+  "iouThresh": 0.75
+ },
+ {
+  "id": "Bolivia_312675",
+  "region": "Bolivia",
+  "lat": -14.741,
+  "lon": -65.3341,
+  "iouUnet": 0.05,
+  "iouThresh": 0.5
+ },
+ {
+  "id": "Bolivia_314919",
+  "region": "Bolivia",
+  "lat": -14.3271,
+  "lon": -65.1041,
+  "iouUnet": 0.6,
+  "iouThresh": 0.82
+ },
+ {
+  "id": "Bolivia_360519",
+  "region": "Bolivia",
+  "lat": -13.5452,
+  "lon": -64.8742,
+  "iouUnet": 0.05,
+  "iouThresh": 0.08
+ },
+ {
+  "id": "Bolivia_379434",
+  "region": "Bolivia",
+  "lat": -15.1549,
+  "lon": -65.4261,
+  "iouUnet": 0.23,
+  "iouThresh": 0.19
+ },
+ {
+  "id": "Bolivia_432776",
+  "region": "Bolivia",
+  "lat": -14.373,
+  "lon": -65.0581,
+  "iouUnet": 0.53,
+  "iouThresh": 0.74
+ },
+ {
+  "id": "Bolivia_60373",
+  "region": "Bolivia",
+  "lat": -13.5452,
+  "lon": -65.0581,
+  "iouUnet": 0.5,
+  "iouThresh": 0.66
+ },
+ {
+  "id": "Bolivia_76104",
+  "region": "Bolivia",
+  "lat": -12.8093,
+  "lon": -64.7362,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Ghana_1078550",
+  "region": "Ghana",
+  "lat": 10.6476,
+  "lon": -1.1268,
+  "iouUnet": 0.04,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Ghana_141271",
+  "region": "Ghana",
+  "lat": 10.5096,
+  "lon": -1.7248,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Ghana_167233",
+  "region": "Ghana",
+  "lat": 10.4176,
+  "lon": -1.4948,
+  "iouUnet": null,
+  "iouThresh": null
+ },
+ {
+  "id": "Ghana_313799",
+  "region": "Ghana",
+  "lat": 9.3137,
+  "lon": -1.4488,
+  "iouUnet": 0.02,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Ghana_319168",
+  "region": "Ghana",
+  "lat": 9.7277,
+  "lon": -0.8049,
+  "iouUnet": 0.44,
+  "iouThresh": 0.38
+ },
+ {
+  "id": "Ghana_359826",
+  "region": "Ghana",
+  "lat": 10.5556,
+  "lon": -1.4488,
+  "iouUnet": 0.45,
+  "iouThresh": 0.26
+ },
+ {
+  "id": "Ghana_406026",
+  "region": "Ghana",
+  "lat": 10.6016,
+  "lon": -1.2648,
+  "iouUnet": 0.78,
+  "iouThresh": 0.79
+ },
+ {
+  "id": "Ghana_53713",
+  "region": "Ghana",
+  "lat": 10.3256,
+  "lon": -1.5868,
+  "iouUnet": null,
+  "iouThresh": null
+ },
+ {
+  "id": "Ghana_866994",
+  "region": "Ghana",
+  "lat": 8.3019,
+  "lon": -0.7129,
+  "iouUnet": 0.61,
+  "iouThresh": 0.6
+ },
+ {
+  "id": "Ghana_97059",
+  "region": "Ghana",
+  "lat": 8.9918,
+  "lon": -0.9889,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "India_1018327",
+  "region": "India",
+  "lat": 26.6074,
+  "lon": 93.8042,
+  "iouUnet": 0.53,
+  "iouThresh": 0.39
+ },
+ {
+  "id": "India_399883",
+  "region": "India",
+  "lat": 26.6994,
+  "lon": 93.3443,
+  "iouUnet": 0.77,
+  "iouThresh": 0.74
+ },
+ {
+  "id": "India_44475",
+  "region": "India",
+  "lat": 26.4694,
+  "lon": 93.2983,
+  "iouUnet": 0.0,
+  "iouThresh": null
+ },
+ {
+  "id": "India_570384",
+  "region": "India",
+  "lat": 25.9175,
+  "lon": 92.7924,
+  "iouUnet": 0.4,
+  "iouThresh": 0.38
+ },
+ {
+  "id": "India_591317",
+  "region": "India",
+  "lat": 26.6074,
+  "lon": 92.9304,
+  "iouUnet": 0.88,
+  "iouThresh": 0.88
+ },
+ {
+  "id": "India_592446",
+  "region": "India",
+  "lat": 25.7335,
+  "lon": 92.8384,
+  "iouUnet": 0.52,
+  "iouThresh": 0.43
+ },
+ {
+  "id": "India_631692",
+  "region": "India",
+  "lat": 25.9635,
+  "lon": 93.2983,
+  "iouUnet": 0.12,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "India_747992",
+  "region": "India",
+  "lat": 26.0555,
+  "lon": 92.8844,
+  "iouUnet": 0.41,
+  "iouThresh": 0.51
+ },
+ {
+  "id": "India_772630",
+  "region": "India",
+  "lat": 27.2053,
+  "lon": 93.0223,
+  "iouUnet": 0.01,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "India_79637",
+  "region": "India",
+  "lat": 26.2854,
+  "lon": 93.1603,
+  "iouUnet": 0.1,
+  "iouThresh": 0.07
+ },
+ {
+  "id": "India_80221",
+  "region": "India",
+  "lat": 26.5614,
+  "lon": 92.7464,
+  "iouUnet": 0.87,
+  "iouThresh": 0.87
+ },
+ {
+  "id": "India_828067",
+  "region": "India",
+  "lat": 26.5614,
+  "lon": 93.7582,
+  "iouUnet": 0.54,
+  "iouThresh": 0.17
+ },
+ {
+  "id": "India_900498",
+  "region": "India",
+  "lat": 26.7454,
+  "lon": 93.7582,
+  "iouUnet": 0.78,
+  "iouThresh": 0.76
+ },
+ {
+  "id": "India_952728",
+  "region": "India",
+  "lat": 26.8833,
+  "lon": 93.8042,
+  "iouUnet": 0.19,
+  "iouThresh": 0.08
+ },
+ {
+  "id": "Mekong_1443339",
+  "region": "Mekong",
+  "lat": 12.3033,
+  "lon": 105.9006,
+  "iouUnet": 0.9,
+  "iouThresh": 0.79
+ },
+ {
+  "id": "Mekong_254910",
+  "region": "Mekong",
+  "lat": 12.5333,
+  "lon": 105.9006,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Mekong_333434",
+  "region": "Mekong",
+  "lat": 13.2692,
+  "lon": 105.9006,
+  "iouUnet": 0.13,
+  "iouThresh": 0.01
+ },
+ {
+  "id": "Mekong_382276",
+  "region": "Mekong",
+  "lat": 12.1653,
+  "lon": 105.8546,
+  "iouUnet": 0.91,
+  "iouThresh": 0.78
+ },
+ {
+  "id": "Mekong_424793",
+  "region": "Mekong",
+  "lat": 12.3953,
+  "lon": 105.7166,
+  "iouUnet": 0.45,
+  "iouThresh": 0.21
+ },
+ {
+  "id": "Mekong_45934",
+  "region": "Mekong",
+  "lat": 12.1194,
+  "lon": 105.9006,
+  "iouUnet": 0.06,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Nigeria_22088",
+  "region": "Nigeria",
+  "lat": 9.8657,
+  "lon": 5.8642,
+  "iouUnet": 0.21,
+  "iouThresh": 0.1
+ },
+ {
+  "id": "Nigeria_225131",
+  "region": "Nigeria",
+  "lat": 9.4517,
+  "lon": 5.6802,
+  "iouUnet": 0.05,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Nigeria_417184",
+  "region": "Nigeria",
+  "lat": 9.6817,
+  "lon": 5.9102,
+  "iouUnet": 0.21,
+  "iouThresh": 0.21
+ },
+ {
+  "id": "Nigeria_812045",
+  "region": "Nigeria",
+  "lat": 9.0838,
+  "lon": 5.8182,
+  "iouUnet": 0.92,
+  "iouThresh": 0.89
+ },
+ {
+  "id": "Pakistan_167553",
+  "region": "Pakistan",
+  "lat": 30.3329,
+  "lon": 70.5314,
+  "iouUnet": 0.02,
+  "iouThresh": 0.01
+ },
+ {
+  "id": "Pakistan_528249",
+  "region": "Pakistan",
+  "lat": 29.229,
+  "lon": 70.4394,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Pakistan_664885",
+  "region": "Pakistan",
+  "lat": 32.6786,
+  "lon": 71.8192,
+  "iouUnet": 0.27,
+  "iouThresh": 0.07
+ },
+ {
+  "id": "Pakistan_694942",
+  "region": "Pakistan",
+  "lat": 32.7245,
+  "lon": 71.2673,
+  "iouUnet": 0.37,
+  "iouThresh": 0.15
+ },
+ {
+  "id": "Pakistan_70625",
+  "region": "Pakistan",
+  "lat": 32.4026,
+  "lon": 71.4973,
+  "iouUnet": 0.06,
+  "iouThresh": 0.04
+ },
+ {
+  "id": "Pakistan_849790",
+  "region": "Pakistan",
+  "lat": 32.5406,
+  "lon": 71.4513,
+  "iouUnet": 0.19,
+  "iouThresh": 0.4
+ },
+ {
+  "id": "Paraguay_1029191",
+  "region": "Paraguay",
+  "lat": -24.0317,
+  "lon": -57.2392,
+  "iouUnet": 0.87,
+  "iouThresh": 0.91
+ },
+ {
+  "id": "Paraguay_232281",
+  "region": "Paraguay",
+  "lat": -24.8136,
+  "lon": -57.1012,
+  "iouUnet": 0.46,
+  "iouThresh": 0.42
+ },
+ {
+  "id": "Paraguay_271769",
+  "region": "Paraguay",
+  "lat": -23.4338,
+  "lon": -56.5953,
+  "iouUnet": 0.08,
+  "iouThresh": 0.01
+ },
+ {
+  "id": "Paraguay_280900",
+  "region": "Paraguay",
+  "lat": -23.4798,
+  "lon": -57.2392,
+  "iouUnet": 0.58,
+  "iouThresh": 0.13
+ },
+ {
+  "id": "Paraguay_40936",
+  "region": "Paraguay",
+  "lat": -24.2617,
+  "lon": -56.4573,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Paraguay_511199",
+  "region": "Paraguay",
+  "lat": -24.7676,
+  "lon": -57.6072,
+  "iouUnet": 0.31,
+  "iouThresh": 0.42
+ },
+ {
+  "id": "Paraguay_59731",
+  "region": "Paraguay",
+  "lat": -24.1237,
+  "lon": -57.1932,
+  "iouUnet": 0.61,
+  "iouThresh": 0.66
+ },
+ {
+  "id": "Paraguay_651904",
+  "region": "Paraguay",
+  "lat": -24.7216,
+  "lon": -57.0552,
+  "iouUnet": 0.72,
+  "iouThresh": 0.66
+ },
+ {
+  "id": "Paraguay_683296",
+  "region": "Paraguay",
+  "lat": -24.0777,
+  "lon": -57.2852,
+  "iouUnet": 0.66,
+  "iouThresh": 0.7
+ },
+ {
+  "id": "Paraguay_790830",
+  "region": "Paraguay",
+  "lat": -23.7558,
+  "lon": -57.2852,
+  "iouUnet": 0.89,
+  "iouThresh": 0.91
+ },
+ {
+  "id": "Paraguay_80102",
+  "region": "Paraguay",
+  "lat": -23.8937,
+  "lon": -56.8253,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Paraguay_868895",
+  "region": "Paraguay",
+  "lat": -24.1237,
+  "lon": -57.0552,
+  "iouUnet": 0.38,
+  "iouThresh": 0.49
+ },
+ {
+  "id": "Paraguay_913449",
+  "region": "Paraguay",
+  "lat": -23.8937,
+  "lon": -56.5953,
+  "iouUnet": 0.43,
+  "iouThresh": 0.11
+ },
+ {
+  "id": "Somalia_166342",
+  "region": "Somalia",
+  "lat": 4.1624,
+  "lon": 45.1429,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Somalia_322855",
+  "region": "Somalia",
+  "lat": 3.1506,
+  "lon": 45.6028,
+  "iouUnet": 0.52,
+  "iouThresh": 0.66
+ },
+ {
+  "id": "Somalia_60129",
+  "region": "Somalia",
+  "lat": 4.3924,
+  "lon": 45.6028,
+  "iouUnet": 0.0,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Somalia_685158",
+  "region": "Somalia",
+  "lat": 3.2426,
+  "lon": 45.5108,
+  "iouUnet": 0.32,
+  "iouThresh": 0.45
+ },
+ {
+  "id": "Somalia_699062",
+  "region": "Somalia",
+  "lat": 3.1966,
+  "lon": 45.4188,
+  "iouUnet": 0.02,
+  "iouThresh": 0.14
+ },
+ {
+  "id": "Somalia_94102",
+  "region": "Somalia",
+  "lat": 4.6224,
+  "lon": 45.3268,
+  "iouUnet": 0.63,
+  "iouThresh": 0.27
+ },
+ {
+  "id": "Spain_5650136",
+  "region": "Spain",
+  "lat": 38.1978,
+  "lon": -0.6209,
+  "iouUnet": 0.88,
+  "iouThresh": 0.85
+ },
+ {
+  "id": "Spain_6095801",
+  "region": "Spain",
+  "lat": 38.1058,
+  "lon": -0.8049,
+  "iouUnet": 0.37,
+  "iouThresh": 0.18
+ },
+ {
+  "id": "Spain_6860600",
+  "region": "Spain",
+  "lat": 38.2438,
+  "lon": -0.6669,
+  "iouUnet": 0.18,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Spain_7370579",
+  "region": "Spain",
+  "lat": 38.1058,
+  "lon": -0.7589,
+  "iouUnet": 0.64,
+  "iouThresh": 0.45
+ },
+ {
+  "id": "Spain_7387658",
+  "region": "Spain",
+  "lat": 38.1518,
+  "lon": -0.7589,
+  "iouUnet": 0.78,
+  "iouThresh": 0.64
+ },
+ {
+  "id": "Spain_7558720",
+  "region": "Spain",
+  "lat": 38.1058,
+  "lon": -0.8509,
+  "iouUnet": 0.12,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Sri-Lanka_1049830",
+  "region": "Sri-Lanka",
+  "lat": 6.2322,
+  "lon": 81.11,
+  "iouUnet": 0.38,
+  "iouThresh": 0.29
+ },
+ {
+  "id": "Sri-Lanka_117737",
+  "region": "Sri-Lanka",
+  "lat": 7.8419,
+  "lon": 81.156,
+  "iouUnet": 0.1,
+  "iouThresh": 0.1
+ },
+ {
+  "id": "Sri-Lanka_377277",
+  "region": "Sri-Lanka",
+  "lat": 6.2781,
+  "lon": 81.018,
+  "iouUnet": 0.49,
+  "iouThresh": 0.46
+ },
+ {
+  "id": "Sri-Lanka_450918",
+  "region": "Sri-Lanka",
+  "lat": 6.2322,
+  "lon": 80.3281,
+  "iouUnet": 0.06,
+  "iouThresh": 0.0
+ },
+ {
+  "id": "Sri-Lanka_534068",
+  "region": "Sri-Lanka",
+  "lat": 7.9799,
+  "lon": 81.5699,
+  "iouUnet": 0.99,
+  "iouThresh": 1.0
+ },
+ {
+  "id": "Sri-Lanka_649970",
+  "region": "Sri-Lanka",
+  "lat": 6.2322,
+  "lon": 80.88,
+  "iouUnet": 0.13,
+  "iouThresh": 0.13
+ },
+ {
+  "id": "Sri-Lanka_713926",
+  "region": "Sri-Lanka",
+  "lat": 7.7499,
+  "lon": 81.6619,
+  "iouUnet": 0.94,
+  "iouThresh": 0.85
+ },
+ {
+  "id": "Sri-Lanka_849649",
+  "region": "Sri-Lanka",
+  "lat": 6.5081,
+  "lon": 81.018,
+  "iouUnet": 0.41,
+  "iouThresh": 0.49
+ },
+ {
+  "id": "Sri-Lanka_922192",
+  "region": "Sri-Lanka",
+  "lat": 6.4161,
+  "lon": 81.3399,
+  "iouUnet": 0.2,
+  "iouThresh": 0.21
+ },
+ {
+  "id": "USA_1049586",
+  "region": "USA",
+  "lat": 39.1177,
+  "lon": -94.9541,
+  "iouUnet": 0.51,
+  "iouThresh": 0.43
+ },
+ {
+  "id": "USA_350244",
+  "region": "USA",
+  "lat": 39.7156,
+  "lon": -94.8161,
+  "iouUnet": 0.18,
+  "iouThresh": 0.12
+ },
+ {
+  "id": "USA_430764",
+  "region": "USA",
+  "lat": 39.6236,
+  "lon": -95.0001,
+  "iouUnet": 0.46,
+  "iouThresh": 0.48
+ },
+ {
+  "id": "USA_504150",
+  "region": "USA",
+  "lat": 38.8417,
+  "lon": -94.6781,
+  "iouUnet": 0.42,
+  "iouThresh": 0.35
+ },
+ {
+  "id": "USA_519181",
+  "region": "USA",
+  "lat": 39.2557,
+  "lon": -94.6321,
+  "iouUnet": 0.34,
+  "iouThresh": 0.23
+ },
+ {
+  "id": "USA_527077",
+  "region": "USA",
+  "lat": 38.5658,
+  "lon": -95.23,
+  "iouUnet": 0.29,
+  "iouThresh": 0.04
+ },
+ {
+  "id": "USA_595451",
+  "region": "USA",
+  "lat": 38.5658,
+  "lon": -95.506,
+  "iouUnet": 0.32,
+  "iouThresh": 0.34
+ },
+ {
+  "id": "USA_66511",
+  "region": "USA",
+  "lat": 39.8536,
+  "lon": -95.1841,
+  "iouUnet": 0.19,
+  "iouThresh": 0.04
+ },
+ {
+  "id": "USA_670826",
+  "region": "USA",
+  "lat": 39.6236,
+  "lon": -95.276,
+  "iouUnet": 0.08,
+  "iouThresh": 0.06
+ },
+ {
+  "id": "USA_67102",
+  "region": "USA",
+  "lat": 38.8417,
+  "lon": -95.368,
+  "iouUnet": 0.65,
+  "iouThresh": 0.64
+ },
+ {
+  "id": "USA_758178",
+  "region": "USA",
+  "lat": 38.7497,
+  "lon": -95.368,
+  "iouUnet": 0.27,
+  "iouThresh": 0.11
+ },
+ {
+  "id": "USA_778194",
+  "region": "USA",
+  "lat": 38.7037,
+  "lon": -94.6781,
+  "iouUnet": 0.53,
+  "iouThresh": 0.29
+ },
+ {
+  "id": "USA_905409",
+  "region": "USA",
+  "lat": 38.7037,
+  "lon": -94.9081,
+  "iouUnet": 0.94,
+  "iouThresh": 0.93
+ },
+ {
+  "id": "USA_933610",
+  "region": "USA",
+  "lat": 38.7497,
+  "lon": -95.1841,
+  "iouUnet": 0.63,
+  "iouThresh": 0.62
+ }
+]

@@ -14,6 +14,13 @@ export const COLORS = {
   accent: "#2a4a9c",
   neutral: "#94a3b8", // Tailwind slate-400
   land: "#e2e8f0",
+  // Sequential ramp for per-image scores (Images map mode): one hue, light
+  // (score 0) to dark (score 1), evenly spaced.
+  sequential: [
+    "#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced",
+    "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e",
+  ],
+  dotStroke: "#0f172a",
 };
 
 // ---------------------------------------------------------------------------
@@ -31,6 +38,11 @@ export const MAP = {
   phoneCircleFactor: 1.2,
   labelSize: 9,
   phoneLabelSize: 22,
+  // Images mode: one dot per test image, pushed apart until no dots overlap
+  // (viewBox units).
+  imageDotRadius: 2.4,
+  phoneImageDotRadius: 4.5,
+  dotGap: 0.6,
 };
 MAP.width = (MAP.east - MAP.west) * MAP.scale;
 MAP.height = (MAP.north - MAP.south) * MAP.scale;
@@ -233,6 +245,13 @@ export const TEXT = {
   ],
   iou: "The score (IoU) measures how well the mapped water overlaps the water experts drew: 1 is perfect, 0 is no overlap.",
   whatThisShows: "What this shows",
+  map: {
+    label: "Map",
+    modes: { regions: "Regions", images: "Images" },
+    dotLegend: (method) => `Score (IoU) per image, ${method === "thresh" ? "thresholding" : "AI model"}`,
+    noScore: "no score",
+    image: "Image",
+  },
   notInTraining: "Not in training",
   boliviaRow: "Bolivia (not in training)",
   methods: {
