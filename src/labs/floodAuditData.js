@@ -73,8 +73,7 @@ export const RELIABILITY = { promised: 90, passAt: 85 };
 // each centre are in `centreFrom`. These are computed, not approximate.
 //
 // labelPos (left, right, above, below) places the map label so labels of
-// nearby regions don't collide. `place` (optional) is shown in the tooltip
-// next to the region name.
+// nearby regions don't collide.
 export const REGIONS = [
   {
     id: "nigeria", name: "Nigeria", short: "NG", testImages: 4,
@@ -109,10 +108,9 @@ export const REGIONS = [
     unet: 0.71, ci: [0.53, 0.81], thresh: 0.7,
     wrongWater: 92, wrongWaterCI: [91, 96], missedWater: 88,
     inTraining: true, lat: 26.47, lon: 93.15, centreFrom: 68,
-    // All 68 India images are from one event, the 12 Aug 2016 flood in Assam
-    // (25.7–27.3°N, 92.4–93.9°E). On a world map that sits next to
-    // Bangladesh, so the tooltip names the place.
-    place: "Assam, 2016 flood",
+    // All 68 India images are dated 12 Aug 2016 and lie at 25.7–27.3°N,
+    // 92.4–93.9°E (north-east India), so on a world map the circle sits next
+    // to Bangladesh.
     labelPos: "right",
   },
   {
