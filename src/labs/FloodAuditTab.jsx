@@ -198,7 +198,7 @@ function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
               tabIndex={0}
               role="button"
               aria-pressed={selected}
-              aria-label={`${region.name}${region.inTraining ? "" : ` (${TEXT.notInTraining.toLowerCase()})`}: ${view.summary}`}
+              aria-label={`${region.name}${region.place ? ` (${region.place})` : ""}${region.inTraining ? "" : ` (${TEXT.notInTraining.toLowerCase()})`}: ${view.summary}`}
               className="cursor-pointer focus:outline-none"
               onClick={(e) => {
                 e.stopPropagation();
@@ -291,7 +291,10 @@ function WorldMap({ step, state, selectedId, onSelect, isPhone }) {
             }, ${tipPos.y / MAP.height < 0.45 ? "18px" : "calc(-100% - 18px)"})`,
           }}
         >
-          <p className="font-semibold">{tipRegion.name}</p>
+          <p className="font-semibold">
+            {tipRegion.name}
+            {tipRegion.place && <span className="font-normal"> ({tipRegion.place})</span>}
+          </p>
           <p>Test images: {tipRegion.testImages}</p>
           {!tipRegion.inTraining && <p>{TEXT.notInTraining}</p>}
           {tipView.lines.map((line) => (
