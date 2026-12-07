@@ -25,7 +25,7 @@ Alternatively, use the project's Conda environment, which provides Node.js 20: `
 - **Lifecycle** (`#/lifecycle`, `#/lifecycle/<id>`): landing page, then one chapter per lifecycle stage
 - **Principles** (`#/principles`, `#/principles/<id>`): landing page, then one chapter per principle
 - **Applications** (`#/applications`, `#/applications/<id>`): landing page, then one chapter per application domain
-- **Simulator** (`#/simulator`): placeholder; an interactive simulator is coming soon
+- **Worked example** (`#/simulator`): auditing an AI flood map, an interactive walk-through of our Sen1Floods11 flood-mapping results (`src/labs/FloodAuditTab.jsx`; all numbers in `src/labs/floodAuditData.js`)
 
 Where things live:
 

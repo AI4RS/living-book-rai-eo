@@ -9,7 +9,8 @@
     "prebuild": "node scripts/check-chapters.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "check:chapters": "node scripts/check-chapters.mjs"
+    "check:chapters": "node scripts/check-chapters.mjs",
+    "check:flood-audit": "node scripts/check-flood-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.542.0",
