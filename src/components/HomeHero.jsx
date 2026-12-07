@@ -1,5 +1,5 @@
 import { PAGES, hrefFor } from "../config/navigation";
-import DottedEllipse from "./DottedEllipse";
+import BannerPattern from "./BannerPattern";
 
 const HOME_LEAD =
   "A living reference for building, evaluating, and deploying EO models that work fairly, safely, and accountably.";
@@ -14,9 +14,9 @@ const heroButton =
 export default function HomeHero() {
   return (
     <section className="relative overflow-hidden bg-accent px-5 pb-12 pt-12 text-white md:px-16 md:pb-[104px] md:pt-24">
-      <DottedEllipse className="-right-36 w-[420px] opacity-15 lg:-right-24 lg:w-[520px] lg:opacity-20 xl:-right-10 xl:w-[640px] xl:opacity-40" />
+      <BannerPattern />
 
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-accent-soft">
           A living book
         </p>
