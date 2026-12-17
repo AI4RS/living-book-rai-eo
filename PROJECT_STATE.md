@@ -6,7 +6,7 @@ The project is a deployed **Responsible AI (RAI) in Earth Observation (EO) Livin
 
 The site is organized as **Home + Lifecycle + Principles + Applications + Simulator**:
 
-- **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts and the Simulator), and who we are (the people behind the book, plus a line on contributing).
+- **Home** has the hero, then three sections: what Responsible AI in EO is, why it matters, how to read the book (entry cards for the three parts and the Simulator), who we are (the people behind the book, plus a line on contributing), and Supported by (the IADF logo).
 - **Lifecycle** has a landing page and one chapter per lifecycle stage (seven stages, numbered).
 - **Principles** has a landing page and one chapter per principle: Transparency, Fairness, Privacy, Robustness & security, Uncertainty & reliability, Sustainability (Green AI), Human oversight & agency, Accountability, Social impact. It replaces the former Lifecycle Questions page.
 - **Applications** has a landing page and one chapter per application domain.
@@ -136,7 +136,7 @@ Structure, owned by the maintainers, lives in `config/navigation.js`. Chapter te
 
 ### Visual design system
 
-- **Branding:** none. The book names no working group, organization, or initiative. All IEEE GRSS and IADF identification (logos, links, names) was removed on 2026-10-26, and the WG-RAI credit on 2026-11-06; the logo files (`src/assets/IADF.webp`, `src/assets/grss-logo.svg`) and the earlier wording are in git history.
+- **Branding:** only the IEEE GRSS IADF logo (`src/assets/IADF.webp`), shown once in a "Supported by" section at the end of Home and linking to the IADF page on grss-ieee.org (added 2026-12-17 with permission). No logos or names in the header, hero, footer or chapters. All other GRSS / IADF identification was removed on 2026-10-26 and the WG-RAI credit on 2026-11-06; the earlier wording and `src/assets/grss-logo.svg` are in git history.
 - **Layout:**
   - **Header (all pages):** white bar with the serif bold site title and a muted description line ("by lifecycle stage, by principle, or by application area"; hidden on phone). The title links Home. The main nav sits below. A "Skip to content" link appears on keyboard focus and moves focus to `<main>` (it does not change the hash route).
   - **Home hero:** full-width accent band (`components/HomeHero.jsx`). It has an eyebrow, serif H1, lead, four square buttons (Lifecycle, Principles, Applications, Simulator; the first is filled), and the decorative pixel mosaic (see Banner motif).

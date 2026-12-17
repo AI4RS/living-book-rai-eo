@@ -3,6 +3,9 @@ import ChapterSection from "../components/ChapterSection";
 import TeamList from "../components/TeamList";
 import { EXTERNAL_LINKS, PAGES, hrefFor } from "../config/navigation";
 import { WHO_WE_ARE } from "../content/team";
+import iadfLogo from "../assets/IADF.webp";
+
+const IADF_URL = "https://www.grss-ieee.org/technical-committees/image-analysis-and-data-fusion/";
 
 const WHAT_IT_IS =
   "Responsible AI in Earth Observation is the practice of designing, building and using AI systems that turn satellite, aerial and other remote sensing data into maps and decisions in a way that is transparent, fair, robust and accountable. It covers the whole lifecycle, from defining the problem and acquiring imagery to validating models across space and time, delivering map products, and watching their effects on people and the planet. This living book gathers the questions, practices and cases that help EO scientists, developers and users put these principles into practice.";
@@ -63,6 +66,22 @@ export default function Home() {
           </a>
           .
         </p>
+      </ChapterSection>
+      <ChapterSection title="Supported by">
+        <a
+          href={IADF_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          <img
+            src={iadfLogo}
+            alt="IEEE GRSS Image Analysis and Data Fusion Technical Committee (opens in a new tab)"
+            width="600"
+            height="450"
+            className="h-32 w-auto md:h-40"
+          />
+        </a>
       </ChapterSection>
     </article>
   );
