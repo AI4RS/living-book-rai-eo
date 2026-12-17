@@ -72,15 +72,19 @@ export default function Home() {
           href={IADF_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group inline-flex flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <img
             src={iadfLogo}
-            alt="IEEE GRSS Image Analysis and Data Fusion Technical Committee (opens in a new tab)"
+            alt=""
             width="600"
             height="450"
             className="h-32 w-auto md:h-40"
           />
+          <span className="mt-2 text-sm text-muted group-hover:text-accent">
+            IEEE GRSS Image Analysis and Data Fusion
+            <span className="sr-only"> (opens in a new tab)</span>
+          </span>
         </a>
       </ChapterSection>
     </article>
